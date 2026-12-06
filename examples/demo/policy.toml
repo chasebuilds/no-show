@@ -1,0 +1,19 @@
+org_name = "Synthetic Community Clinics (fictional)"
+as_of = 2026-12-01             # no-show or completed visits dated after this are flagged (NS007)
+
+[quality]
+max_age = 110                  # ages above this, or negative, are flagged (NS014)
+
+[model]
+test_start = "2026-09-01"      # fit on earlier days, score on this day and later
+ridge = 1.0                    # penalty on every coefficient except the intercept
+
+[overbooking]
+threshold = 0.10               # most expected overflow patients per session the policy accepts
+max_extra = 4                  # most extra bookings the simulator will recommend per session
+
+[fairness]
+outreach_threshold = 0.20      # predicted no-show risk at or above this is flagged for outreach
+min_group = 100                # groups smaller than this are shown but not judged
+calibration_tolerance = 0.03   # review a group whose mean prediction is off by more than this
+error_rate_tolerance = 0.10    # review a group whose false positive or negative rate differs

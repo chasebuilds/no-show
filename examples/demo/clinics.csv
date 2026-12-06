@@ -1,0 +1,10 @@
+clinic,name,specialty,slots
+C01,Primary Care North (fictional),Primary care,12
+C02,Primary Care South (fictional),Primary care,12
+C03,Pediatrics (fictional),Pediatrics,10
+C04,Cardiology (fictional),Cardiology,8
+C05,Orthopedics (fictional),Orthopedics,8
+C06,Behavioral Health (fictional),Behavioral health,6
+C97,"Retired clinic, no slots (fictional)",Primary care,0
+C98,"Retired clinic, bad slots (fictional)",Primary care,n/a
+C03,Pediatrics (fictional),Pediatrics,10

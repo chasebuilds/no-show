@@ -1,0 +1,1986 @@
+{
+  "tool": "no-show 0.1.0",
+  "org": "Synthetic Community Clinics (fictional)",
+  "as_of": "2026-12-01",
+  "synthetic": true,
+  "note": "Synthetic data only. Rates describe the appointments in the file, not any real clinic. The model is for outreach (reminder calls, transport help, easier rescheduling), never for denying care. Overbooking by group is an equity risk. Flags are for review.",
+  "totals": {
+    "appointments_read": 15586,
+    "counted": 14446,
+    "no_shows": 2355,
+    "cancelled": 1106,
+    "left_out": 34,
+    "clinics": 6,
+    "patients": 2390,
+    "sessions": 1879,
+    "flags": 62,
+    "errors": 31,
+    "warnings": 31
+  },
+  "overall": {
+    "key": "All",
+    "appointments": 14446,
+    "no_shows": 2355,
+    "rate": 0.16302090544095252,
+    "ci_low": 0.15708695769890135,
+    "ci_high": 0.1691340300799543,
+    "share": 1.0,
+    "lift": 1.0
+  },
+  "rates": {
+    "clinic": [
+      {
+        "key": "C01",
+        "appointments": 3173,
+        "no_shows": 479,
+        "rate": 0.15096123542388906,
+        "ci_low": 0.13892657627540186,
+        "ci_high": 0.16384004576832864,
+        "share": 0.21964557663020906,
+        "lift": 0.9260237821373679
+      },
+      {
+        "key": "C02",
+        "appointments": 3190,
+        "no_shows": 575,
+        "rate": 0.18025078369905956,
+        "ci_low": 0.16729835308417795,
+        "ci_high": 0.19397241250419694,
+        "share": 0.22082237297521806,
+        "lift": 1.1056912192427237
+      },
+      {
+        "key": "C03",
+        "appointments": 2623,
+        "no_shows": 430,
+        "rate": 0.16393442622950818,
+        "ci_low": 0.15025961950502895,
+        "ci_high": 0.17859218488241488,
+        "share": 0.18157275370344733,
+        "lift": 1.0056037033169747
+      },
+      {
+        "key": "C04",
+        "appointments": 2019,
+        "no_shows": 259,
+        "rate": 0.12828132738979692,
+        "ci_low": 0.11439730597314729,
+        "ci_high": 0.14357721857687178,
+        "share": 0.1397618717984217,
+        "lift": 0.7869010851265419
+      },
+      {
+        "key": "C05",
+        "appointments": 2007,
+        "no_shows": 293,
+        "rate": 0.14598903836571997,
+        "ci_low": 0.13121723803151936,
+        "ci_high": 0.16211347484014588,
+        "share": 0.1389311920254742,
+        "lift": 0.8955234175079365
+      },
+      {
+        "key": "C06",
+        "appointments": 1434,
+        "no_shows": 319,
+        "rate": 0.22245467224546722,
+        "ci_low": 0.20168611456414526,
+        "ci_high": 0.24470631141657473,
+        "share": 0.09926623286722969,
+        "lift": 1.3645775776042546
+      }
+    ],
+    "provider": [
+      {
+        "key": "PRV1A",
+        "appointments": 1211,
+        "no_shows": 190,
+        "rate": 0.1568951279933939,
+        "ci_low": 0.1374990618963835,
+        "ci_high": 0.17846114229813864,
+        "share": 0.08382943375328811,
+        "lift": 0.9624233626295405
+      },
+      {
+        "key": "PRV1B",
+        "appointments": 1046,
+        "no_shows": 146,
+        "rate": 0.13957934990439771,
+        "ci_low": 0.1198934368009166,
+        "ci_high": 0.16190297896313774,
+        "share": 0.07240758687525958,
+        "lift": 0.8562052181396728
+      },
+      {
+        "key": "PRV1C",
+        "appointments": 916,
+        "no_shows": 143,
+        "rate": 0.15611353711790393,
+        "ci_low": 0.13404938182127168,
+        "ci_high": 0.18105008747865997,
+        "share": 0.06340855600166136,
+        "lift": 0.9576289414884247
+      },
+      {
+        "key": "PRV2A",
+        "appointments": 1045,
+        "no_shows": 199,
+        "rate": 0.19043062200956937,
+        "ci_low": 0.16777470604938524,
+        "ci_high": 0.215354262137994,
+        "share": 0.07233836356084729,
+        "lift": 1.1681362061784455
+      },
+      {
+        "key": "PRV2B",
+        "appointments": 1105,
+        "no_shows": 198,
+        "rate": 0.17918552036199095,
+        "ci_low": 0.1576963291148226,
+        "ci_high": 0.20289764571440458,
+        "share": 0.07649176242558493,
+        "lift": 1.0991566994264634
+      },
+      {
+        "key": "PRV2C",
+        "appointments": 1040,
+        "no_shows": 178,
+        "rate": 0.17115384615384616,
+        "ci_low": 0.14948295599196032,
+        "ci_high": 0.19524520966075942,
+        "share": 0.07199224698878583,
+        "lift": 1.0498889433284337
+      },
+      {
+        "key": "PRV3A",
+        "appointments": 1390,
+        "no_shows": 227,
+        "rate": 0.16330935251798562,
+        "ci_low": 0.1448090806813986,
+        "ci_high": 0.18366554656462417,
+        "share": 0.09622040703308875,
+        "lift": 1.0017693870381401
+      },
+      {
+        "key": "PRV3B",
+        "appointments": 1233,
+        "no_shows": 203,
+        "rate": 0.16463909164639093,
+        "ci_low": 0.14498628700179908,
+        "ci_high": 0.1863751419798911,
+        "share": 0.08535234667035858,
+        "lift": 1.0099262496491563
+      },
+      {
+        "key": "PRV4A",
+        "appointments": 973,
+        "no_shows": 123,
+        "rate": 0.1264131551901336,
+        "ci_low": 0.1069908437688463,
+        "ci_high": 0.1487738574887578,
+        "share": 0.06735428492316212,
+        "lift": 0.7754413757438089
+      },
+      {
+        "key": "PRV4B",
+        "appointments": 1046,
+        "no_shows": 136,
+        "rate": 0.13001912045889102,
+        "ci_low": 0.11098320191453423,
+        "ci_high": 0.1517627208989645,
+        "share": 0.07240758687525958,
+        "lift": 0.7975610251164075
+      },
+      {
+        "key": "PRV5A",
+        "appointments": 646,
+        "no_shows": 93,
+        "rate": 0.14396284829721362,
+        "ci_low": 0.11899435491737544,
+        "ci_high": 0.17314083618150158,
+        "share": 0.04471826111034196,
+        "lift": 0.8830943976652008
+      },
+      {
+        "key": "PRV5B",
+        "appointments": 697,
+        "no_shows": 108,
+        "rate": 0.15494978479196556,
+        "ci_low": 0.12998383906345676,
+        "ci_high": 0.18369845376847563,
+        "share": 0.04824865014536896,
+        "lift": 0.9504902722313097
+      },
+      {
+        "key": "PRV5C",
+        "appointments": 664,
+        "no_shows": 92,
+        "rate": 0.13855421686746988,
+        "ci_low": 0.11434846173335869,
+        "ci_high": 0.16691823384235868,
+        "share": 0.045964280769763256,
+        "lift": 0.8499168649118768
+      },
+      {
+        "key": "PRV6A",
+        "appointments": 739,
+        "no_shows": 159,
+        "rate": 0.21515561569688768,
+        "ci_low": 0.18704072888783638,
+        "ci_high": 0.24621664388180928,
+        "share": 0.05115602935068531,
+        "lift": 1.3198038319988277
+      },
+      {
+        "key": "PRV6B",
+        "appointments": 695,
+        "no_shows": 160,
+        "rate": 0.2302158273381295,
+        "ci_low": 0.20045184677863026,
+        "ci_high": 0.26294586738148845,
+        "share": 0.048110203516544374,
+        "lift": 1.4121859200537659
+      }
+    ],
+    "weekday": [
+      {
+        "key": "Mon",
+        "appointments": 2731,
+        "no_shows": 466,
+        "rate": 0.1706334675942878,
+        "ci_low": 0.1569893077081865,
+        "ci_high": 0.18520294210986513,
+        "share": 0.18904887165997508,
+        "lift": 1.0466968462280601
+      },
+      {
+        "key": "Tue",
+        "appointments": 2453,
+        "no_shows": 383,
+        "rate": 0.15613534447615166,
+        "ci_low": 0.14230956497799999,
+        "ci_high": 0.17103648061158952,
+        "share": 0.16980479025335732,
+        "lift": 0.9577627118057268
+      },
+      {
+        "key": "Wed",
+        "appointments": 3155,
+        "no_shows": 473,
+        "rate": 0.14992076069730587,
+        "ci_low": 0.1378897052910575,
+        "ci_high": 0.16280330824909597,
+        "share": 0.21839955697078775,
+        "lift": 0.9196413201839833
+      },
+      {
+        "key": "Thu",
+        "appointments": 2925,
+        "no_shows": 460,
+        "rate": 0.15726495726495726,
+        "ci_low": 0.14452216094732576,
+        "ci_high": 0.1709068468897659,
+        "share": 0.20247819465596012,
+        "lift": 0.9646919629085233
+      },
+      {
+        "key": "Fri",
+        "appointments": 3182,
+        "no_shows": 573,
+        "rate": 0.18007542426147077,
+        "ci_low": 0.16711248146055296,
+        "ci_high": 0.1938099197033969,
+        "share": 0.2202685864599197,
+        "lift": 1.1046155324336335
+      }
+    ],
+    "hour": [
+      {
+        "key": "Before 9",
+        "appointments": 2272,
+        "no_shows": 362,
+        "rate": 0.15933098591549297,
+        "ci_low": 0.1448585078144192,
+        "ci_high": 0.17495355643469204,
+        "share": 0.1572753703447321,
+        "lift": 0.9773653598875632
+      },
+      {
+        "key": "9-11",
+        "appointments": 5180,
+        "no_shows": 752,
+        "rate": 0.14517374517374518,
+        "ci_low": 0.13584321254351703,
+        "ci_high": 0.15503018142747158,
+        "share": 0.3585767686556832,
+        "lift": 0.8905222602037889
+      },
+      {
+        "key": "12-13",
+        "appointments": 2094,
+        "no_shows": 328,
+        "rate": 0.15663801337153774,
+        "ci_low": 0.1417006796573417,
+        "ci_high": 0.17283288665195454,
+        "share": 0.14495362037934376,
+        "lift": 0.9608461745924561
+      },
+      {
+        "key": "14 or later",
+        "appointments": 4900,
+        "no_shows": 913,
+        "rate": 0.1863265306122449,
+        "ci_low": 0.1756714007486165,
+        "ci_high": 0.19747311517538893,
+        "share": 0.3391942406202409,
+        "lift": 1.1429609601802504
+      }
+    ],
+    "lead": [
+      {
+        "key": "0-3 days",
+        "appointments": 1130,
+        "no_shows": 103,
+        "rate": 0.09115044247787611,
+        "ci_low": 0.07572501743678113,
+        "ci_high": 0.10934633644545431,
+        "share": 0.0782223452858923,
+        "lift": 0.5591334573398719
+      },
+      {
+        "key": "4-7 days",
+        "appointments": 2998,
+        "no_shows": 336,
+        "rate": 0.11207471647765177,
+        "ci_low": 0.10127517949856821,
+        "ci_high": 0.1238671464655999,
+        "share": 0.2075314966080576,
+        "lift": 0.6874867746225721
+      },
+      {
+        "key": "8-14 days",
+        "appointments": 4254,
+        "no_shows": 576,
+        "rate": 0.13540197461212977,
+        "ci_low": 0.12544832164552205,
+        "ci_high": 0.14601353827899932,
+        "share": 0.29447597950989896,
+        "lift": 0.830580435348971
+      },
+      {
+        "key": "15-30 days",
+        "appointments": 4116,
+        "no_shows": 821,
+        "rate": 0.19946550048590864,
+        "ci_low": 0.18754027543602478,
+        "ci_high": 0.2119512001585709,
+        "share": 0.2849231621210023,
+        "lift": 1.2235578004328815
+      },
+      {
+        "key": "31+ days",
+        "appointments": 1948,
+        "no_shows": 519,
+        "rate": 0.26642710472279263,
+        "ci_low": 0.24726840711577247,
+        "ci_high": 0.28650523517159354,
+        "share": 0.13484701647514882,
+        "lift": 1.634312507356884
+      }
+    ],
+    "visit-type": [
+      {
+        "key": "Annual exam",
+        "appointments": 2916,
+        "no_shows": 543,
+        "rate": 0.18621399176954734,
+        "ci_low": 0.17250070478738083,
+        "ci_high": 0.2007529676036146,
+        "share": 0.20185518482624948,
+        "lift": 1.14227062637065
+      },
+      {
+        "key": "Follow-up",
+        "appointments": 6498,
+        "no_shows": 990,
+        "rate": 0.1523545706371191,
+        "ci_low": 0.14382236391865783,
+        "ci_high": 0.16129758855757592,
+        "share": 0.4498130970510868,
+        "lift": 0.934570754744723
+      },
+      {
+        "key": "New patient",
+        "appointments": 2246,
+        "no_shows": 480,
+        "rate": 0.21371326803205698,
+        "ci_low": 0.19725610660657755,
+        "ci_high": 0.23114809749383552,
+        "share": 0.15547556417001246,
+        "lift": 1.3109562080641592
+      },
+      {
+        "key": "Procedure",
+        "appointments": 1263,
+        "no_shows": 141,
+        "rate": 0.11163895486935867,
+        "ci_low": 0.09543475378941435,
+        "ci_high": 0.13019850612247988,
+        "share": 0.08742904610272739,
+        "lift": 0.6848137333514884
+      },
+      {
+        "key": "Telehealth",
+        "appointments": 1523,
+        "no_shows": 201,
+        "rate": 0.1319763624425476,
+        "ci_low": 0.11589962488360556,
+        "ci_high": 0.14990502702003655,
+        "share": 0.10542710784992386,
+        "lift": 0.8095671048174278
+      }
+    ],
+    "payer": [
+      {
+        "key": "Medicare",
+        "appointments": 2431,
+        "no_shows": 251,
+        "rate": 0.1032496914849856,
+        "ci_low": 0.0917729611331857,
+        "ci_high": 0.11597837677725575,
+        "share": 0.16828187733628686,
+        "lift": 0.6333524599541834
+      },
+      {
+        "key": "Medicaid",
+        "appointments": 3758,
+        "no_shows": 813,
+        "rate": 0.21633847791378394,
+        "ci_low": 0.2034670537105057,
+        "ci_high": 0.2297892535194426,
+        "share": 0.2601412155614011,
+        "lift": 1.3270597248163578
+      },
+      {
+        "key": "Commercial",
+        "appointments": 5699,
+        "no_shows": 790,
+        "rate": 0.13862081066853835,
+        "ci_low": 0.12989240150332274,
+        "ci_high": 0.1478360909029893,
+        "share": 0.39450366883566385,
+        "lift": 0.8503253634470085
+      },
+      {
+        "key": "Self-pay",
+        "appointments": 1503,
+        "no_shows": 337,
+        "rate": 0.22421823020625417,
+        "ci_low": 0.2038510809829943,
+        "ci_high": 0.2459915567567655,
+        "share": 0.10404264156167797,
+        "lift": 1.3753955641441815
+      },
+      {
+        "key": "Other",
+        "appointments": 1048,
+        "no_shows": 162,
+        "rate": 0.15458015267175573,
+        "ci_low": 0.1339582123552144,
+        "ci_high": 0.17772521982696973,
+        "share": 0.07254603350408417,
+        "lift": 0.9482228813147275
+      },
+      {
+        "key": "Unknown",
+        "appointments": 7,
+        "no_shows": 2,
+        "rate": 0.2857142857142857,
+        "ci_low": 0.0822171657090155,
+        "ci_high": 0.6410709098517873,
+        "share": 0.0004845632008860584,
+        "lift": 1.7526235972095843
+      }
+    ],
+    "prior": [
+      {
+        "key": "New patient",
+        "appointments": 2421,
+        "no_shows": 391,
+        "rate": 0.16150351094589013,
+        "ci_low": 0.14738271993913052,
+        "ci_high": 0.1766968405566973,
+        "share": 0.16758964419216393,
+        "lift": 0.9906920251058721
+      },
+      {
+        "key": "No prior no-shows",
+        "appointments": 6720,
+        "no_shows": 675,
+        "rate": 0.10044642857142858,
+        "ci_low": 0.09348606202764033,
+        "ci_high": 0.10786335703065518,
+        "share": 0.4651806728506161,
+        "lift": 0.6161567333939946
+      },
+      {
+        "key": "1 prior no-show",
+        "appointments": 2634,
+        "no_shows": 508,
+        "rate": 0.19286256643887623,
+        "ci_low": 0.17824653377280758,
+        "ci_high": 0.20837319350725353,
+        "share": 0.18233421016198256,
+        "lift": 1.183054197357115
+      },
+      {
+        "key": "2+ prior no-shows",
+        "appointments": 2671,
+        "no_shows": 781,
+        "rate": 0.2923998502433546,
+        "ci_low": 0.2754573198746035,
+        "ci_high": 0.30993869011716585,
+        "share": 0.18489547279523744,
+        "lift": 1.7936340707496816
+      }
+    ],
+    "age-band": [
+      {
+        "key": "0-17",
+        "appointments": 2623,
+        "no_shows": 430,
+        "rate": 0.16393442622950818,
+        "ci_low": 0.15025961950502895,
+        "ci_high": 0.17859218488241488,
+        "share": 0.18157275370344733,
+        "lift": 1.0056037033169747
+      },
+      {
+        "key": "18-39",
+        "appointments": 4682,
+        "no_shows": 917,
+        "rate": 0.1958564715933362,
+        "ci_low": 0.1847399514449805,
+        "ci_high": 0.2074716845608119,
+        "share": 0.3241035580783608,
+        "lift": 1.2014193582324137
+      },
+      {
+        "key": "40-64",
+        "appointments": 4382,
+        "no_shows": 738,
+        "rate": 0.16841624828845275,
+        "ci_low": 0.15762709133029038,
+        "ci_high": 0.1797862799141248,
+        "share": 0.30333656375467255,
+        "lift": 1.033096018163477
+      },
+      {
+        "key": "65+",
+        "appointments": 2755,
+        "no_shows": 268,
+        "rate": 0.09727767695099819,
+        "ci_low": 0.08676625037336771,
+        "ci_high": 0.10891065981966402,
+        "share": 0.19071023120587013,
+        "lift": 0.5967190323711762
+      },
+      {
+        "key": "Unknown",
+        "appointments": 4,
+        "no_shows": 2,
+        "rate": 0.5,
+        "ci_low": 0.15003570882017148,
+        "ci_high": 0.8499642911798285,
+        "share": 0.00027689325764917625,
+        "lift": 3.067091295116773
+      }
+    ],
+    "language": [
+      {
+        "key": "English",
+        "appointments": 11371,
+        "no_shows": 1794,
+        "rate": 0.1577697651921555,
+        "ci_low": 0.15118533776499787,
+        "ci_high": 0.16458535393412876,
+        "share": 0.7871383081821958,
+        "lift": 0.9677885469069546
+      },
+      {
+        "key": "Spanish",
+        "appointments": 1944,
+        "no_shows": 339,
+        "rate": 0.1743827160493827,
+        "ci_low": 0.15816188324870745,
+        "ci_high": 0.19188793599737497,
+        "share": 0.13457012321749964,
+        "lift": 1.0696954208277634
+      },
+      {
+        "key": "Other",
+        "appointments": 1131,
+        "no_shows": 222,
+        "rate": 0.1962864721485411,
+        "ci_low": 0.17418256083356032,
+        "ci_high": 0.22044661032125107,
+        "share": 0.07829156860030458,
+        "lift": 1.2040570601519427
+      }
+    ],
+    "month": [
+      {
+        "key": "2025-12",
+        "appointments": 1282,
+        "no_shows": 210,
+        "rate": 0.16380655226209048,
+        "ci_low": 0.14455672581747273,
+        "ci_high": 0.18506521206352292,
+        "share": 0.08874428907656098,
+        "lift": 1.0048193010522968
+      },
+      {
+        "key": "2026-01",
+        "appointments": 1204,
+        "no_shows": 204,
+        "rate": 0.16943521594684385,
+        "ci_low": 0.14930418718845906,
+        "ci_high": 0.19166900002416876,
+        "share": 0.08334487055240204,
+        "lift": 1.0393465518335907
+      },
+      {
+        "key": "2026-02",
+        "appointments": 1109,
+        "no_shows": 167,
+        "rate": 0.15058611361587015,
+        "ci_low": 0.1307445537356131,
+        "ci_high": 0.17284007142577557,
+        "share": 0.07676865568323411,
+        "lift": 0.9237227164734013
+      },
+      {
+        "key": "2026-03",
+        "appointments": 1241,
+        "no_shows": 222,
+        "rate": 0.1788879935535858,
+        "ci_low": 0.15856515775282032,
+        "ci_high": 0.20119274236876944,
+        "share": 0.08590613318565693,
+        "lift": 1.0973316156582167
+      },
+      {
+        "key": "2026-04",
+        "appointments": 1210,
+        "no_shows": 204,
+        "rate": 0.16859504132231404,
+        "ci_low": 0.14855558089531617,
+        "ci_high": 0.1907321811981892,
+        "share": 0.08376021043887581,
+        "lift": 1.0341927672790439
+      },
+      {
+        "key": "2026-05",
+        "appointments": 1144,
+        "no_shows": 186,
+        "rate": 0.16258741258741258,
+        "ci_low": 0.1423402383155273,
+        "ci_high": 0.18509309394913362,
+        "share": 0.07919147168766441,
+        "lift": 0.9973408756848247
+      },
+      {
+        "key": "2026-06",
+        "appointments": 1223,
+        "no_shows": 192,
+        "rate": 0.15699100572363042,
+        "ci_low": 0.1376796805167918,
+        "ci_high": 0.17845045396837722,
+        "share": 0.08466011352623563,
+        "lift": 0.9630114941331486
+      },
+      {
+        "key": "2026-07",
+        "appointments": 1304,
+        "no_shows": 202,
+        "rate": 0.1549079754601227,
+        "ci_low": 0.13628591372595297,
+        "ci_high": 0.17555735536718484,
+        "share": 0.09026720199363146,
+        "lift": 0.9502338061558099
+      },
+      {
+        "key": "2026-08",
+        "appointments": 1142,
+        "no_shows": 171,
+        "rate": 0.14973730297723292,
+        "ci_low": 0.1302180239792287,
+        "ci_high": 0.17160519486707607,
+        "share": 0.07905302505883982,
+        "lift": 0.9185159570314678
+      },
+      {
+        "key": "2026-09",
+        "appointments": 1202,
+        "no_shows": 200,
+        "rate": 0.16638935108153077,
+        "ci_low": 0.1464042302940997,
+        "ci_high": 0.188500121985669,
+        "share": 0.08320642392357747,
+        "lift": 1.0206626606045832
+      },
+      {
+        "key": "2026-10",
+        "appointments": 1238,
+        "no_shows": 211,
+        "rate": 0.1704361873990307,
+        "ci_low": 0.15051724991478738,
+        "ci_high": 0.1923941165590044,
+        "share": 0.08569846324242004,
+        "lift": 1.045486693488916
+      },
+      {
+        "key": "2026-11",
+        "appointments": 1147,
+        "no_shows": 186,
+        "rate": 0.16216216216216217,
+        "ci_low": 0.14196380786926122,
+        "ci_high": 0.18461597513475952,
+        "share": 0.07939914163090128,
+        "lift": 0.9947323119297642
+      }
+    ]
+  },
+  "model": {
+    "split": "2026-09-01",
+    "n_train": 10859,
+    "n_test": 3587,
+    "base_rate_train": 0.16189336034625657,
+    "base_rate_test": 0.16643434625034847,
+    "auc_train": 0.694651752254656,
+    "auc_test": 0.7161633137818412,
+    "brier_test": 0.12634445092375474,
+    "brier_reference": 0.13875457519154874,
+    "brier_skill": 0.08943938785918948,
+    "iterations": 6,
+    "converged": true,
+    "calibration": [
+      {
+        "bin": 1,
+        "n": 358,
+        "mean_predicted": 0.05149926193186239,
+        "observed": 0.0335195530726257
+      },
+      {
+        "bin": 2,
+        "n": 359,
+        "mean_predicted": 0.07464870654586579,
+        "observed": 0.06406685236768803
+      },
+      {
+        "bin": 3,
+        "n": 359,
+        "mean_predicted": 0.09813245621736,
+        "observed": 0.08356545961002786
+      },
+      {
+        "bin": 4,
+        "n": 358,
+        "mean_predicted": 0.12229138087674095,
+        "observed": 0.13687150837988826
+      },
+      {
+        "bin": 5,
+        "n": 359,
+        "mean_predicted": 0.14829496120472543,
+        "observed": 0.116991643454039
+      },
+      {
+        "bin": 6,
+        "n": 359,
+        "mean_predicted": 0.17492762545806168,
+        "observed": 0.11420612813370473
+      },
+      {
+        "bin": 7,
+        "n": 358,
+        "mean_predicted": 0.2091244401162679,
+        "observed": 0.19553072625698323
+      },
+      {
+        "bin": 8,
+        "n": 359,
+        "mean_predicted": 0.25691487369296323,
+        "observed": 0.19498607242339833
+      },
+      {
+        "bin": 9,
+        "n": 359,
+        "mean_predicted": 0.3245727464736926,
+        "observed": 0.298050139275766
+      },
+      {
+        "bin": 10,
+        "n": 359,
+        "mean_predicted": 0.4377988341665045,
+        "observed": 0.42618384401114207
+      }
+    ],
+    "coefficients": [
+      {
+        "feature": "intercept",
+        "coefficient": -2.254494365571837,
+        "odds_ratio": null
+      },
+      {
+        "feature": "weekday=Mon",
+        "coefficient": -0.013885069545127084,
+        "odds_ratio": 0.9862108834151085
+      },
+      {
+        "feature": "weekday=Thu",
+        "coefficient": -0.21314716642810494,
+        "odds_ratio": 0.8080372125154995
+      },
+      {
+        "feature": "weekday=Tue",
+        "coefficient": -0.15383204202616937,
+        "odds_ratio": 0.857416018775576
+      },
+      {
+        "feature": "weekday=Wed",
+        "coefficient": -0.30556913226522664,
+        "odds_ratio": 0.7367039730545459
+      },
+      {
+        "feature": "hour=12-13",
+        "coefficient": 0.03746294949617497,
+        "odds_ratio": 1.0381735315168448
+      },
+      {
+        "feature": "hour=14 or later",
+        "coefficient": 0.3359522422102726,
+        "odds_ratio": 1.3992721970678115
+      },
+      {
+        "feature": "hour=Before 9",
+        "coefficient": -0.025843275412013644,
+        "odds_ratio": 0.9744878038409539
+      },
+      {
+        "feature": "lead=0-3 days",
+        "coefficient": -0.5807448542587125,
+        "odds_ratio": 0.5594814791620729
+      },
+      {
+        "feature": "lead=15-30 days",
+        "coefficient": 0.5310443014715999,
+        "odds_ratio": 1.700707432849689
+      },
+      {
+        "feature": "lead=31+ days",
+        "coefficient": 0.9641814146587508,
+        "odds_ratio": 2.6226399229466146
+      },
+      {
+        "feature": "lead=4-7 days",
+        "coefficient": -0.2900404545802607,
+        "odds_ratio": 0.7482332975023002
+      },
+      {
+        "feature": "clinic=C01",
+        "coefficient": -0.252538888650914,
+        "odds_ratio": 0.7768260025366647
+      },
+      {
+        "feature": "clinic=C03",
+        "coefficient": -0.11285363073966252,
+        "odds_ratio": 0.8932813994853857
+      },
+      {
+        "feature": "clinic=C04",
+        "coefficient": -0.40508650247407463,
+        "odds_ratio": 0.6669191182094991
+      },
+      {
+        "feature": "clinic=C05",
+        "coefficient": -0.24660771725066885,
+        "odds_ratio": 0.7814471816613222
+      },
+      {
+        "feature": "clinic=C06",
+        "coefficient": 0.40450469174055015,
+        "odds_ratio": 1.4985600670268593
+      },
+      {
+        "feature": "visit_type=Annual exam",
+        "coefficient": -0.17818982098724742,
+        "odds_ratio": 0.8367835693290759
+      },
+      {
+        "feature": "visit_type=New patient",
+        "coefficient": 0.1985963983327071,
+        "odds_ratio": 1.2196895977910132
+      },
+      {
+        "feature": "visit_type=Procedure",
+        "coefficient": -0.511580520155129,
+        "odds_ratio": 0.5995472330840734
+      },
+      {
+        "feature": "visit_type=Telehealth",
+        "coefficient": 0.2112309029742443,
+        "odds_ratio": 1.23519753292005
+      },
+      {
+        "feature": "prior=1 prior no-show",
+        "coefficient": 0.8498713668177684,
+        "odds_ratio": 2.3393459150617777
+      },
+      {
+        "feature": "prior=2+ prior no-shows",
+        "coefficient": 1.3376514751326831,
+        "odds_ratio": 3.810084910583575
+      },
+      {
+        "feature": "prior=New patient",
+        "coefficient": 0.5080084879799714,
+        "odds_ratio": 1.6619780476956187
+      }
+    ]
+  },
+  "overbooking": {
+    "threshold": 0.1,
+    "max_extra": 4,
+    "clinics": [
+      {
+        "clinic": "C01",
+        "sessions": 78,
+        "booked": 797,
+        "slots": 936,
+        "extra_bookings": 180,
+        "expected_idle_now": 280.3414498060611,
+        "expected_idle_plan": 129.27727102585524,
+        "expected_overflow_now": 0,
+        "expected_overflow_plan": 2.6479424319153306,
+        "sessions_overbooked": 73,
+        "actual_idle": 271,
+        "actual_overflow": 0
+      },
+      {
+        "clinic": "C02",
+        "sessions": 78,
+        "booked": 792,
+        "slots": 936,
+        "extra_bookings": 211,
+        "expected_idle_now": 308.8081875911916,
+        "expected_idle_plan": 139.60742462650774,
+        "expected_overflow_now": 0,
+        "expected_overflow_plan": 3.6115806549992175,
+        "sessions_overbooked": 76,
+        "actual_idle": 285,
+        "actual_overflow": 0
+      },
+      {
+        "clinic": "C03",
+        "sessions": 78,
+        "booked": 659,
+        "slots": 780,
+        "extra_bookings": 159,
+        "expected_idle_now": 248.02167094553198,
+        "expected_idle_plan": 118.12257896853342,
+        "expected_overflow_now": 0,
+        "expected_overflow_plan": 2.5469365362397367,
+        "sessions_overbooked": 70,
+        "actual_idle": 223,
+        "actual_overflow": 0
+      },
+      {
+        "clinic": "C04",
+        "sessions": 78,
+        "booked": 505,
+        "slots": 624,
+        "extra_bookings": 120,
+        "expected_idle_now": 194.3683468512126,
+        "expected_idle_plan": 89.9308703333767,
+        "expected_overflow_now": 0,
+        "expected_overflow_plan": 0.26529759048642454,
+        "sessions_overbooked": 55,
+        "actual_idle": 185,
+        "actual_overflow": 0
+      },
+      {
+        "clinic": "C05",
+        "sessions": 78,
+        "booked": 483,
+        "slots": 624,
+        "extra_bookings": 147,
+        "expected_idle_now": 222.68609398350983,
+        "expected_idle_plan": 97.53482879012708,
+        "expected_overflow_now": 0,
+        "expected_overflow_plan": 0.43534897984560345,
+        "sessions_overbooked": 64,
+        "actual_idle": 212,
+        "actual_overflow": 0
+      },
+      {
+        "clinic": "C06",
+        "sessions": 78,
+        "booked": 351,
+        "slots": 468,
+        "extra_bookings": 135,
+        "expected_idle_now": 207.90467057098965,
+        "expected_idle_plan": 103.30475564291493,
+        "expected_overflow_now": 0.057636911849704126,
+        "expected_overflow_plan": 1.2887469145229065,
+        "sessions_overbooked": 59,
+        "actual_idle": 202,
+        "actual_overflow": 0
+      }
+    ],
+    "total": {
+      "clinic": "All",
+      "sessions": 468,
+      "booked": 3587,
+      "slots": 4368,
+      "extra_bookings": 952,
+      "expected_idle_now": 1462.1304197484967,
+      "expected_idle_plan": 677.777729387315,
+      "expected_overflow_now": 0.057636911849704126,
+      "expected_overflow_plan": 10.795853108009219,
+      "sessions_overbooked": 397,
+      "actual_idle": 1378,
+      "actual_overflow": 0
+    }
+  },
+  "fairness": {
+    "note": "Use these scores to offer reminder calls, transport help and easier rescheduling. Never use them to deny, delay or double-book care for a group. Overbooking by group is a known equity risk: patients the model rates as likely no-shows are the ones put in crowded sessions, so the exposure table below should be reviewed before any overbooking is switched on.",
+    "outreach_threshold": 0.2,
+    "groups": [
+      {
+        "group": "age-band",
+        "key": "0-17",
+        "n": 659,
+        "observed": 0.15477996965098634,
+        "mean_predicted": 0.19274912131340208,
+        "gap": 0.03796915166241574,
+        "fpr": 0.3518850987432675,
+        "fnr": 0.35294117647058826,
+        "too_small": false,
+        "review": [
+          "calibration"
+        ]
+      },
+      {
+        "group": "age-band",
+        "key": "18-39",
+        "n": 1128,
+        "observed": 0.2047872340425532,
+        "mean_predicted": 0.20068878492120015,
+        "gap": -0.004098449121353043,
+        "fpr": 0.3612040133779264,
+        "fnr": 0.3593073593073593,
+        "too_small": false,
+        "review": []
+      },
+      {
+        "group": "age-band",
+        "key": "40-64",
+        "n": 1131,
+        "observed": 0.16534040671971706,
+        "mean_predicted": 0.19101997756264152,
+        "gap": 0.025679570842924465,
+        "fpr": 0.3230932203389831,
+        "fnr": 0.35294117647058826,
+        "too_small": false,
+        "review": []
+      },
+      {
+        "group": "age-band",
+        "key": "65+",
+        "n": 667,
+        "observed": 0.11394302848575712,
+        "mean_predicted": 0.16672226319937278,
+        "gap": 0.05277923471361566,
+        "fpr": 0.23688663282571912,
+        "fnr": 0.40789473684210525,
+        "too_small": false,
+        "review": [
+          "calibration"
+        ]
+      },
+      {
+        "group": "age-band",
+        "key": "Unknown",
+        "n": 2,
+        "observed": 0.5,
+        "mean_predicted": 0.21340916133607388,
+        "gap": -0.2865908386639261,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "too_small": true,
+        "review": []
+      },
+      {
+        "group": "payer",
+        "key": "Medicare",
+        "n": 583,
+        "observed": 0.1183533447684391,
+        "mean_predicted": 0.1661848211809117,
+        "gap": 0.04783147641247261,
+        "fpr": 0.23346303501945526,
+        "fnr": 0.43478260869565216,
+        "too_small": false,
+        "review": [
+          "calibration"
+        ]
+      },
+      {
+        "group": "payer",
+        "key": "Medicaid",
+        "n": 971,
+        "observed": 0.21318228630278063,
+        "mean_predicted": 0.20865301075796744,
+        "gap": -0.004529275544813194,
+        "fpr": 0.39790575916230364,
+        "fnr": 0.3719806763285024,
+        "too_small": false,
+        "review": []
+      },
+      {
+        "group": "payer",
+        "key": "Commercial",
+        "n": 1411,
+        "observed": 0.1346562721474132,
+        "mean_predicted": 0.1798545090766727,
+        "gap": 0.045198236929259505,
+        "fpr": 0.2809172809172809,
+        "fnr": 0.3473684210526316,
+        "too_small": false,
+        "review": [
+          "calibration"
+        ]
+      },
+      {
+        "group": "payer",
+        "key": "Self-pay",
+        "n": 367,
+        "observed": 0.23160762942779292,
+        "mean_predicted": 0.2121038432956081,
+        "gap": -0.019503786132184814,
+        "fpr": 0.43617021276595747,
+        "fnr": 0.3176470588235294,
+        "too_small": false,
+        "review": [
+          "false positive rate"
+        ]
+      },
+      {
+        "group": "payer",
+        "key": "Other",
+        "n": 252,
+        "observed": 0.17857142857142858,
+        "mean_predicted": 0.19587672917472979,
+        "gap": 0.01730530060330121,
+        "fpr": 0.36231884057971014,
+        "fnr": 0.35555555555555557,
+        "too_small": false,
+        "review": []
+      },
+      {
+        "group": "payer",
+        "key": "Unknown",
+        "n": 3,
+        "observed": 0.3333333333333333,
+        "mean_predicted": 0.2024000311613178,
+        "gap": -0.13093330217201551,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "too_small": true,
+        "review": []
+      },
+      {
+        "group": "language",
+        "key": "English",
+        "n": 2834,
+        "observed": 0.1587861679604799,
+        "mean_predicted": 0.18842120296911408,
+        "gap": 0.02963503500863418,
+        "fpr": 0.3158557046979866,
+        "fnr": 0.36,
+        "too_small": false,
+        "review": []
+      },
+      {
+        "group": "language",
+        "key": "Spanish",
+        "n": 483,
+        "observed": 0.18633540372670807,
+        "mean_predicted": 0.19406258761244852,
+        "gap": 0.007727183885740452,
+        "fpr": 0.33587786259541985,
+        "fnr": 0.4111111111111111,
+        "too_small": false,
+        "review": []
+      },
+      {
+        "group": "language",
+        "key": "Other",
+        "n": 270,
+        "observed": 0.2111111111111111,
+        "mean_predicted": 0.19761060668653752,
+        "gap": -0.013500504424573595,
+        "fpr": 0.3755868544600939,
+        "fnr": 0.2982456140350877,
+        "too_small": false,
+        "review": []
+      }
+    ],
+    "overbooking_exposure": [
+      {
+        "group": "age-band",
+        "key": "0-17",
+        "n": 659,
+        "in_overbooked": 579,
+        "share": 0.8786039453717754,
+        "ratio": 1.0463321221940765
+      },
+      {
+        "group": "age-band",
+        "key": "18-39",
+        "n": 1128,
+        "in_overbooked": 942,
+        "share": 0.8351063829787234,
+        "ratio": 0.9945307422791105
+      },
+      {
+        "group": "age-band",
+        "key": "40-64",
+        "n": 1131,
+        "in_overbooked": 956,
+        "share": 0.8452696728558797,
+        "ratio": 1.0066342352370652
+      },
+      {
+        "group": "age-band",
+        "key": "65+",
+        "n": 667,
+        "in_overbooked": 534,
+        "share": 0.800599700149925,
+        "ratio": 0.9534366282993961
+      },
+      {
+        "group": "age-band",
+        "key": "Unknown",
+        "n": 2,
+        "in_overbooked": 1,
+        "share": 0.5,
+        "ratio": 0.5954515272244356
+      },
+      {
+        "group": "payer",
+        "key": "Medicare",
+        "n": 583,
+        "in_overbooked": 463,
+        "share": 0.7941680960548885,
+        "ratio": 0.9457772113376113
+      },
+      {
+        "group": "payer",
+        "key": "Medicaid",
+        "n": 971,
+        "in_overbooked": 832,
+        "share": 0.8568486096807415,
+        "ratio": 1.0204236264690636
+      },
+      {
+        "group": "payer",
+        "key": "Commercial",
+        "n": 1411,
+        "in_overbooked": 1206,
+        "share": 0.8547129695251595,
+        "ratio": 1.0178802860845775
+      },
+      {
+        "group": "payer",
+        "key": "Self-pay",
+        "n": 367,
+        "in_overbooked": 306,
+        "share": 0.8337874659400545,
+        "ratio": 0.992960039949195
+      },
+      {
+        "group": "payer",
+        "key": "Other",
+        "n": 252,
+        "in_overbooked": 202,
+        "share": 0.8015873015873016,
+        "ratio": 0.954612765867746
+      },
+      {
+        "group": "payer",
+        "key": "Unknown",
+        "n": 3,
+        "in_overbooked": 3,
+        "share": 1.0,
+        "ratio": 1.1909030544488712
+      },
+      {
+        "group": "language",
+        "key": "English",
+        "n": 2834,
+        "in_overbooked": 2373,
+        "share": 0.837332392378264,
+        "ratio": 0.9971817036722552
+      },
+      {
+        "group": "language",
+        "key": "Spanish",
+        "n": 483,
+        "in_overbooked": 409,
+        "share": 0.8467908902691511,
+        "ratio": 1.008445857701011
+      },
+      {
+        "group": "language",
+        "key": "Other",
+        "n": 270,
+        "in_overbooked": 230,
+        "share": 0.8518518518518519,
+        "ratio": 1.0144729723082977
+      }
+    ]
+  },
+  "rules": {
+    "NS001": {
+      "title": "Duplicate appointment id",
+      "severity": "warning",
+      "count": 5
+    },
+    "NS002": {
+      "title": "Status missing",
+      "severity": "error",
+      "count": 4
+    },
+    "NS003": {
+      "title": "Status not an allowed value",
+      "severity": "error",
+      "count": 4
+    },
+    "NS004": {
+      "title": "Appointment date before booking date",
+      "severity": "error",
+      "count": 4
+    },
+    "NS005": {
+      "title": "Clinic not in the clinic table",
+      "severity": "error",
+      "count": 3
+    },
+    "NS006": {
+      "title": "Session booked over its slot capacity",
+      "severity": "warning",
+      "count": 6
+    },
+    "NS007": {
+      "title": "Visit outcome recorded for a date after the as-of date",
+      "severity": "error",
+      "count": 4
+    },
+    "NS008": {
+      "title": "Value could not be read",
+      "severity": "error",
+      "count": 6
+    },
+    "NS009": {
+      "title": "Patient key missing",
+      "severity": "warning",
+      "count": 8
+    },
+    "NS010": {
+      "title": "Cancelled appointment marked as no-show",
+      "severity": "error",
+      "count": 4
+    },
+    "NS011": {
+      "title": "Clinic table row unusable",
+      "severity": "error",
+      "count": 2
+    },
+    "NS012": {
+      "title": "Duplicate clinic in the clinic table",
+      "severity": "warning",
+      "count": 1
+    },
+    "NS013": {
+      "title": "Payer unknown",
+      "severity": "warning",
+      "count": 7
+    },
+    "NS014": {
+      "title": "Age outside the plausible range",
+      "severity": "warning",
+      "count": 4
+    }
+  },
+  "flags": [
+    {
+      "id": "NS001-001",
+      "rule": "NS001",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 15583,
+      "subject": "APT008641",
+      "message": "appointment id already used by an earlier row"
+    },
+    {
+      "id": "NS001-002",
+      "rule": "NS001",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 15584,
+      "subject": "APT012082",
+      "message": "appointment id already used by an earlier row"
+    },
+    {
+      "id": "NS001-003",
+      "rule": "NS001",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 15585,
+      "subject": "APT000340",
+      "message": "appointment id already used by an earlier row"
+    },
+    {
+      "id": "NS001-004",
+      "rule": "NS001",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 15586,
+      "subject": "APT001302",
+      "message": "appointment id already used by an earlier row"
+    },
+    {
+      "id": "NS001-005",
+      "rule": "NS001",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 15587,
+      "subject": "APT005052",
+      "message": "appointment id already used by an earlier row"
+    },
+    {
+      "id": "NS002-001",
+      "rule": "NS002",
+      "severity": "error",
+      "source": "appointments",
+      "row": 241,
+      "subject": "APT000240",
+      "message": "status is blank"
+    },
+    {
+      "id": "NS002-002",
+      "rule": "NS002",
+      "severity": "error",
+      "source": "appointments",
+      "row": 699,
+      "subject": "APT000698",
+      "message": "status is blank"
+    },
+    {
+      "id": "NS002-003",
+      "rule": "NS002",
+      "severity": "error",
+      "source": "appointments",
+      "row": 1687,
+      "subject": "APT001686",
+      "message": "status is blank"
+    },
+    {
+      "id": "NS002-004",
+      "rule": "NS002",
+      "severity": "error",
+      "source": "appointments",
+      "row": 13697,
+      "subject": "APT013696",
+      "message": "status is blank"
+    },
+    {
+      "id": "NS003-001",
+      "rule": "NS003",
+      "severity": "error",
+      "source": "appointments",
+      "row": 4466,
+      "subject": "APT004465",
+      "message": "status 'pending' is not one of completed, no_show, cancelled"
+    },
+    {
+      "id": "NS003-002",
+      "rule": "NS003",
+      "severity": "error",
+      "source": "appointments",
+      "row": 5275,
+      "subject": "APT005274",
+      "message": "status 'rescheduled' is not one of completed, no_show, cancelled"
+    },
+    {
+      "id": "NS003-003",
+      "rule": "NS003",
+      "severity": "error",
+      "source": "appointments",
+      "row": 7324,
+      "subject": "APT007323",
+      "message": "status 'tbd' is not one of completed, no_show, cancelled"
+    },
+    {
+      "id": "NS003-004",
+      "rule": "NS003",
+      "severity": "error",
+      "source": "appointments",
+      "row": 11468,
+      "subject": "APT011467",
+      "message": "status 'scheduled' is not one of completed, no_show, cancelled"
+    },
+    {
+      "id": "NS004-001",
+      "rule": "NS004",
+      "severity": "error",
+      "source": "appointments",
+      "row": 1514,
+      "subject": "APT001513",
+      "message": "appointment 2026-01-05 is before booking 2026-01-14"
+    },
+    {
+      "id": "NS004-002",
+      "rule": "NS004",
+      "severity": "error",
+      "source": "appointments",
+      "row": 2679,
+      "subject": "APT002678",
+      "message": "appointment 2026-01-30 is before booking 2026-02-01"
+    },
+    {
+      "id": "NS004-003",
+      "rule": "NS004",
+      "severity": "error",
+      "source": "appointments",
+      "row": 7593,
+      "subject": "APT007592",
+      "message": "appointment 2026-05-27 is before booking 2026-05-28"
+    },
+    {
+      "id": "NS004-004",
+      "rule": "NS004",
+      "severity": "error",
+      "source": "appointments",
+      "row": 10803,
+      "subject": "APT010802",
+      "message": "appointment 2026-08-10 is before booking 2026-08-15"
+    },
+    {
+      "id": "NS005-001",
+      "rule": "NS005",
+      "severity": "error",
+      "source": "appointments",
+      "row": 1229,
+      "subject": "APT001228",
+      "message": "clinic 'C99' is not in the clinic table"
+    },
+    {
+      "id": "NS005-002",
+      "rule": "NS005",
+      "severity": "error",
+      "source": "appointments",
+      "row": 5729,
+      "subject": "APT005728",
+      "message": "clinic 'ZZ' is not in the clinic table"
+    },
+    {
+      "id": "NS005-003",
+      "rule": "NS005",
+      "severity": "error",
+      "source": "appointments",
+      "row": 11586,
+      "subject": "APT011585",
+      "message": "clinic 'C77' is not in the clinic table"
+    },
+    {
+      "id": "NS006-001",
+      "rule": "NS006",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 478,
+      "subject": "C06 2025-12-10 AM",
+      "message": "7 booked in 6 slots; first over capacity is APT000477"
+    },
+    {
+      "id": "NS006-002",
+      "rule": "NS006",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 4900,
+      "subject": "C02 2026-03-24 AM",
+      "message": "13 booked in 12 slots; first over capacity is APT004899"
+    },
+    {
+      "id": "NS006-003",
+      "rule": "NS006",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 5801,
+      "subject": "C03 2026-04-14 AM",
+      "message": "11 booked in 10 slots; first over capacity is APT005800"
+    },
+    {
+      "id": "NS006-004",
+      "rule": "NS006",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 9024,
+      "subject": "C05 2026-06-29 AM",
+      "message": "9 booked in 8 slots; first over capacity is APT009023"
+    },
+    {
+      "id": "NS006-005",
+      "rule": "NS006",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 11117,
+      "subject": "C03 2026-08-17 AM",
+      "message": "11 booked in 10 slots; first over capacity is APT011116"
+    },
+    {
+      "id": "NS006-006",
+      "rule": "NS006",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 14943,
+      "subject": "C06 2026-11-13 AM",
+      "message": "7 booked in 6 slots; first over capacity is APT014942"
+    },
+    {
+      "id": "NS007-001",
+      "rule": "NS007",
+      "severity": "error",
+      "source": "appointments",
+      "row": 5174,
+      "subject": "APT005173",
+      "message": "completed recorded for 2026-12-03, after 2026-12-01"
+    },
+    {
+      "id": "NS007-002",
+      "rule": "NS007",
+      "severity": "error",
+      "source": "appointments",
+      "row": 5548,
+      "subject": "APT005547",
+      "message": "completed recorded for 2027-01-12, after 2026-12-01"
+    },
+    {
+      "id": "NS007-003",
+      "rule": "NS007",
+      "severity": "error",
+      "source": "appointments",
+      "row": 6790,
+      "subject": "APT006789",
+      "message": "completed recorded for 2026-12-18, after 2026-12-01"
+    },
+    {
+      "id": "NS007-004",
+      "rule": "NS007",
+      "severity": "error",
+      "source": "appointments",
+      "row": 14248,
+      "subject": "APT014247",
+      "message": "completed recorded for 2027-02-09, after 2026-12-01"
+    },
+    {
+      "id": "NS008-001",
+      "rule": "NS008",
+      "severity": "error",
+      "source": "appointments",
+      "row": 5420,
+      "subject": "APT005419",
+      "message": "could not read: age"
+    },
+    {
+      "id": "NS008-002",
+      "rule": "NS008",
+      "severity": "error",
+      "source": "appointments",
+      "row": 5456,
+      "subject": "APT005455",
+      "message": "could not read: booked_date"
+    },
+    {
+      "id": "NS008-003",
+      "rule": "NS008",
+      "severity": "error",
+      "source": "appointments",
+      "row": 9756,
+      "subject": "APT009755",
+      "message": "could not read: appointment_time"
+    },
+    {
+      "id": "NS008-004",
+      "rule": "NS008",
+      "severity": "error",
+      "source": "appointments",
+      "row": 11305,
+      "subject": "APT011304",
+      "message": "could not read: booked_date"
+    },
+    {
+      "id": "NS008-005",
+      "rule": "NS008",
+      "severity": "error",
+      "source": "appointments",
+      "row": 12401,
+      "subject": "APT012400",
+      "message": "could not read: appointment_time"
+    },
+    {
+      "id": "NS008-006",
+      "rule": "NS008",
+      "severity": "error",
+      "source": "appointments",
+      "row": 15534,
+      "subject": "APT015533",
+      "message": "could not read: appointment_date"
+    },
+    {
+      "id": "NS009-001",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 4038,
+      "subject": "APT004037",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS009-002",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 4399,
+      "subject": "APT004398",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS009-003",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 8174,
+      "subject": "APT008173",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS009-004",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 9179,
+      "subject": "APT009178",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS009-005",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 11286,
+      "subject": "APT011285",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS009-006",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 11542,
+      "subject": "APT011541",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS009-007",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 12864,
+      "subject": "APT012863",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS009-008",
+      "rule": "NS009",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 13841,
+      "subject": "APT013840",
+      "message": "patient key is blank"
+    },
+    {
+      "id": "NS010-001",
+      "rule": "NS010",
+      "severity": "error",
+      "source": "appointments",
+      "row": 4964,
+      "subject": "APT004963",
+      "message": "marked no_show but cancelled on 2026-03-17"
+    },
+    {
+      "id": "NS010-002",
+      "rule": "NS010",
+      "severity": "error",
+      "source": "appointments",
+      "row": 7995,
+      "subject": "APT007994",
+      "message": "marked no_show but cancelled on 2026-06-04"
+    },
+    {
+      "id": "NS010-003",
+      "rule": "NS010",
+      "severity": "error",
+      "source": "appointments",
+      "row": 8755,
+      "subject": "APT008754",
+      "message": "marked no_show but cancelled on 2026-06-11"
+    },
+    {
+      "id": "NS010-004",
+      "rule": "NS010",
+      "severity": "error",
+      "source": "appointments",
+      "row": 13725,
+      "subject": "APT013724",
+      "message": "marked no_show but cancelled on 2026-09-20"
+    },
+    {
+      "id": "NS011-001",
+      "rule": "NS011",
+      "severity": "error",
+      "source": "clinics",
+      "row": 8,
+      "subject": "C97",
+      "message": "slots missing, unreadable or not positive; row left out"
+    },
+    {
+      "id": "NS011-002",
+      "rule": "NS011",
+      "severity": "error",
+      "source": "clinics",
+      "row": 9,
+      "subject": "C98",
+      "message": "slots missing, unreadable or not positive; row left out"
+    },
+    {
+      "id": "NS012-001",
+      "rule": "NS012",
+      "severity": "warning",
+      "source": "clinics",
+      "row": 10,
+      "subject": "C03",
+      "message": "second row for this clinic; row left out"
+    },
+    {
+      "id": "NS013-001",
+      "rule": "NS013",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 1864,
+      "subject": "APT001863",
+      "message": "payer blank or not recognized; counted as Unknown"
+    },
+    {
+      "id": "NS013-002",
+      "rule": "NS013",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 2451,
+      "subject": "APT002450",
+      "message": "payer blank or not recognized; counted as Unknown"
+    },
+    {
+      "id": "NS013-003",
+      "rule": "NS013",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 4279,
+      "subject": "APT004278",
+      "message": "payer blank or not recognized; counted as Unknown"
+    },
+    {
+      "id": "NS013-004",
+      "rule": "NS013",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 7575,
+      "subject": "APT007574",
+      "message": "payer blank or not recognized; counted as Unknown"
+    },
+    {
+      "id": "NS013-005",
+      "rule": "NS013",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 13046,
+      "subject": "APT013045",
+      "message": "payer blank or not recognized; counted as Unknown"
+    },
+    {
+      "id": "NS013-006",
+      "rule": "NS013",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 15084,
+      "subject": "APT015083",
+      "message": "payer blank or not recognized; counted as Unknown"
+    },
+    {
+      "id": "NS013-007",
+      "rule": "NS013",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 15234,
+      "subject": "APT015233",
+      "message": "payer blank or not recognized; counted as Unknown"
+    },
+    {
+      "id": "NS014-001",
+      "rule": "NS014",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 4100,
+      "subject": "APT004099",
+      "message": "age 999 is outside 0 to 110; counted as Unknown"
+    },
+    {
+      "id": "NS014-002",
+      "rule": "NS014",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 10292,
+      "subject": "APT010291",
+      "message": "age 211 is outside 0 to 110; counted as Unknown"
+    },
+    {
+      "id": "NS014-003",
+      "rule": "NS014",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 12955,
+      "subject": "APT012954",
+      "message": "age 130 is outside 0 to 110; counted as Unknown"
+    },
+    {
+      "id": "NS014-004",
+      "rule": "NS014",
+      "severity": "warning",
+      "source": "appointments",
+      "row": 14723,
+      "subject": "APT014722",
+      "message": "age -3 is outside 0 to 110; counted as Unknown"
+    }
+  ]
+}

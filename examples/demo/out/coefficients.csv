@@ -1,0 +1,25 @@
+feature,coefficient,odds_ratio
+intercept,-2.25449,
+weekday=Mon,-0.01389,0.9862
+weekday=Thu,-0.21315,0.8080
+weekday=Tue,-0.15383,0.8574
+weekday=Wed,-0.30557,0.7367
+hour=12-13,0.03746,1.0382
+hour=14 or later,0.33595,1.3993
+hour=Before 9,-0.02584,0.9745
+lead=0-3 days,-0.58074,0.5595
+lead=15-30 days,0.53104,1.7007
+lead=31+ days,0.96418,2.6226
+lead=4-7 days,-0.29004,0.7482
+clinic=C01,-0.25254,0.7768
+clinic=C03,-0.11285,0.8933
+clinic=C04,-0.40509,0.6669
+clinic=C05,-0.24661,0.7814
+clinic=C06,0.40450,1.4986
+visit_type=Annual exam,-0.17819,0.8368
+visit_type=New patient,0.19860,1.2197
+visit_type=Procedure,-0.51158,0.5995
+visit_type=Telehealth,0.21123,1.2352
+prior=1 prior no-show,0.84987,2.3393
+prior=2+ prior no-shows,1.33765,3.8101
+prior=New patient,0.50801,1.6620

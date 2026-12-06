@@ -1,0 +1,15 @@
+group,key,appointments,no_shows,observed,mean_predicted,gap,flagged_share,false_positive_rate,false_negative_rate,too_small,review
+age-band,0-17,659,102,0.1548,0.1927,0.0380,0.3976,0.3519,0.3529,no,calibration
+age-band,18-39,1128,231,0.2048,0.2007,-0.0041,0.4184,0.3612,0.3593,no,
+age-band,40-64,1131,187,0.1653,0.1910,0.0257,0.3767,0.3231,0.3529,no,
+age-band,65+,667,76,0.1139,0.1667,0.0528,0.2774,0.2369,0.4079,no,calibration
+age-band,Unknown,2,1,0.5000,0.2134,-0.2866,0.5000,0.0000,0.0000,yes,
+payer,Medicare,583,69,0.1184,0.1662,0.0478,0.2727,0.2335,0.4348,no,calibration
+payer,Medicaid,971,207,0.2132,0.2087,-0.0045,0.4470,0.3979,0.3720,no,
+payer,Commercial,1411,190,0.1347,0.1799,0.0452,0.3310,0.2809,0.3474,no,calibration
+payer,Self-pay,367,85,0.2316,0.2121,-0.0195,0.4932,0.4362,0.3176,no,false positive rate
+payer,Other,252,45,0.1786,0.1959,0.0173,0.4127,0.3623,0.3556,no,
+payer,Unknown,3,1,0.3333,0.2024,-0.1309,0.3333,0.0000,0.0000,yes,
+language,English,2834,450,0.1588,0.1884,0.0296,0.3673,0.3159,0.3600,no,
+language,Spanish,483,90,0.1863,0.1941,0.0077,0.3830,0.3359,0.4111,no,
+language,Other,270,57,0.2111,0.1976,-0.0135,0.4444,0.3756,0.2982,no,

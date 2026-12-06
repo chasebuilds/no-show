@@ -1,0 +1,63 @@
+id,rule,severity,source,row,subject,message
+NS001-001,NS001,warning,appointments,15583,APT008641,appointment id already used by an earlier row
+NS001-002,NS001,warning,appointments,15584,APT012082,appointment id already used by an earlier row
+NS001-003,NS001,warning,appointments,15585,APT000340,appointment id already used by an earlier row
+NS001-004,NS001,warning,appointments,15586,APT001302,appointment id already used by an earlier row
+NS001-005,NS001,warning,appointments,15587,APT005052,appointment id already used by an earlier row
+NS002-001,NS002,error,appointments,241,APT000240,status is blank
+NS002-002,NS002,error,appointments,699,APT000698,status is blank
+NS002-003,NS002,error,appointments,1687,APT001686,status is blank
+NS002-004,NS002,error,appointments,13697,APT013696,status is blank
+NS003-001,NS003,error,appointments,4466,APT004465,"status 'pending' is not one of completed, no_show, cancelled"
+NS003-002,NS003,error,appointments,5275,APT005274,"status 'rescheduled' is not one of completed, no_show, cancelled"
+NS003-003,NS003,error,appointments,7324,APT007323,"status 'tbd' is not one of completed, no_show, cancelled"
+NS003-004,NS003,error,appointments,11468,APT011467,"status 'scheduled' is not one of completed, no_show, cancelled"
+NS004-001,NS004,error,appointments,1514,APT001513,appointment 2026-01-05 is before booking 2026-01-14
+NS004-002,NS004,error,appointments,2679,APT002678,appointment 2026-01-30 is before booking 2026-02-01
+NS004-003,NS004,error,appointments,7593,APT007592,appointment 2026-05-27 is before booking 2026-05-28
+NS004-004,NS004,error,appointments,10803,APT010802,appointment 2026-08-10 is before booking 2026-08-15
+NS005-001,NS005,error,appointments,1229,APT001228,clinic 'C99' is not in the clinic table
+NS005-002,NS005,error,appointments,5729,APT005728,clinic 'ZZ' is not in the clinic table
+NS005-003,NS005,error,appointments,11586,APT011585,clinic 'C77' is not in the clinic table
+NS006-001,NS006,warning,appointments,478,C06 2025-12-10 AM,7 booked in 6 slots; first over capacity is APT000477
+NS006-002,NS006,warning,appointments,4900,C02 2026-03-24 AM,13 booked in 12 slots; first over capacity is APT004899
+NS006-003,NS006,warning,appointments,5801,C03 2026-04-14 AM,11 booked in 10 slots; first over capacity is APT005800
+NS006-004,NS006,warning,appointments,9024,C05 2026-06-29 AM,9 booked in 8 slots; first over capacity is APT009023
+NS006-005,NS006,warning,appointments,11117,C03 2026-08-17 AM,11 booked in 10 slots; first over capacity is APT011116
+NS006-006,NS006,warning,appointments,14943,C06 2026-11-13 AM,7 booked in 6 slots; first over capacity is APT014942
+NS007-001,NS007,error,appointments,5174,APT005173,"completed recorded for 2026-12-03, after 2026-12-01"
+NS007-002,NS007,error,appointments,5548,APT005547,"completed recorded for 2027-01-12, after 2026-12-01"
+NS007-003,NS007,error,appointments,6790,APT006789,"completed recorded for 2026-12-18, after 2026-12-01"
+NS007-004,NS007,error,appointments,14248,APT014247,"completed recorded for 2027-02-09, after 2026-12-01"
+NS008-001,NS008,error,appointments,5420,APT005419,could not read: age
+NS008-002,NS008,error,appointments,5456,APT005455,could not read: booked_date
+NS008-003,NS008,error,appointments,9756,APT009755,could not read: appointment_time
+NS008-004,NS008,error,appointments,11305,APT011304,could not read: booked_date
+NS008-005,NS008,error,appointments,12401,APT012400,could not read: appointment_time
+NS008-006,NS008,error,appointments,15534,APT015533,could not read: appointment_date
+NS009-001,NS009,warning,appointments,4038,APT004037,patient key is blank
+NS009-002,NS009,warning,appointments,4399,APT004398,patient key is blank
+NS009-003,NS009,warning,appointments,8174,APT008173,patient key is blank
+NS009-004,NS009,warning,appointments,9179,APT009178,patient key is blank
+NS009-005,NS009,warning,appointments,11286,APT011285,patient key is blank
+NS009-006,NS009,warning,appointments,11542,APT011541,patient key is blank
+NS009-007,NS009,warning,appointments,12864,APT012863,patient key is blank
+NS009-008,NS009,warning,appointments,13841,APT013840,patient key is blank
+NS010-001,NS010,error,appointments,4964,APT004963,marked no_show but cancelled on 2026-03-17
+NS010-002,NS010,error,appointments,7995,APT007994,marked no_show but cancelled on 2026-06-04
+NS010-003,NS010,error,appointments,8755,APT008754,marked no_show but cancelled on 2026-06-11
+NS010-004,NS010,error,appointments,13725,APT013724,marked no_show but cancelled on 2026-09-20
+NS011-001,NS011,error,clinics,8,C97,"slots missing, unreadable or not positive; row left out"
+NS011-002,NS011,error,clinics,9,C98,"slots missing, unreadable or not positive; row left out"
+NS012-001,NS012,warning,clinics,10,C03,second row for this clinic; row left out
+NS013-001,NS013,warning,appointments,1864,APT001863,payer blank or not recognized; counted as Unknown
+NS013-002,NS013,warning,appointments,2451,APT002450,payer blank or not recognized; counted as Unknown
+NS013-003,NS013,warning,appointments,4279,APT004278,payer blank or not recognized; counted as Unknown
+NS013-004,NS013,warning,appointments,7575,APT007574,payer blank or not recognized; counted as Unknown
+NS013-005,NS013,warning,appointments,13046,APT013045,payer blank or not recognized; counted as Unknown
+NS013-006,NS013,warning,appointments,15084,APT015083,payer blank or not recognized; counted as Unknown
+NS013-007,NS013,warning,appointments,15234,APT015233,payer blank or not recognized; counted as Unknown
+NS014-001,NS014,warning,appointments,4100,APT004099,age 999 is outside 0 to 110; counted as Unknown
+NS014-002,NS014,warning,appointments,10292,APT010291,age 211 is outside 0 to 110; counted as Unknown
+NS014-003,NS014,warning,appointments,12955,APT012954,age 130 is outside 0 to 110; counted as Unknown
+NS014-004,NS014,warning,appointments,14723,APT014722,age -3 is outside 0 to 110; counted as Unknown

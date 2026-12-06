@@ -1,0 +1,15 @@
+group,key,appointments,in_overbooked_sessions,share,ratio
+age-band,0-17,659,579,0.8786,1.046
+age-band,18-39,1128,942,0.8351,0.995
+age-band,40-64,1131,956,0.8453,1.007
+age-band,65+,667,534,0.8006,0.953
+age-band,Unknown,2,1,0.5000,0.595
+payer,Medicare,583,463,0.7942,0.946
+payer,Medicaid,971,832,0.8568,1.020
+payer,Commercial,1411,1206,0.8547,1.018
+payer,Self-pay,367,306,0.8338,0.993
+payer,Other,252,202,0.8016,0.955
+payer,Unknown,3,3,1.0000,1.191
+language,English,2834,2373,0.8373,0.997
+language,Spanish,483,409,0.8468,1.008
+language,Other,270,230,0.8519,1.014

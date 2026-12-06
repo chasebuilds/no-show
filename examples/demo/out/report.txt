@@ -1,0 +1,152 @@
+no-show report: Synthetic Community Clinics (fictional)
+As of 2026-12-01. Synthetic data only. Rates describe the appointments in the file, not any real clinic. The model is for outreach (reminder calls, transport help, easier rescheduling), never for denying care. Overbooking by group is an equity risk. Flags are for review.
+
+Summary
+  Period / clinics             2025-12 to 2026-11, 6 clinics
+  Appointments read / counted  15,586 / 14,446 (34 left out, 1,106 cancelled not counted)
+  No-show rate                 16.3% (2,355 of 14,446, 95% interval 15.7% to 16.9%)
+  Patients / sessions          2,390 / 1,879
+  Model train / test           10,859 before 2026-09-01 / 3,587 from 2026-09-01
+  AUC test (train)             0.716 (0.695)
+  Brier test / constant rate   0.1263 / 0.1388
+  Overbooking plan             952 extra bookings in 397 of 468 sessions
+  Flags                        62 (31 error, 31 warning)
+
+No-show rate by clinic
+  Clinic  Appts  No-shows   Rate    95% interval  Share  Lift
+  C01     3,173       479  15.1%  13.9% to 16.4%  22.0%  0.93
+  C02     3,190       575  18.0%  16.7% to 19.4%  22.1%  1.11
+  C03     2,623       430  16.4%  15.0% to 17.9%  18.2%  1.01
+  C04     2,019       259  12.8%  11.4% to 14.4%  14.0%  0.79
+  C05     2,007       293  14.6%  13.1% to 16.2%  13.9%  0.90
+  C06     1,434       319  22.2%  20.2% to 24.5%   9.9%  1.36
+
+No-show rate by weekday
+  Weekday  Appts  No-shows   Rate    95% interval  Share  Lift
+  Mon      2,731       466  17.1%  15.7% to 18.5%  18.9%  1.05
+  Tue      2,453       383  15.6%  14.2% to 17.1%  17.0%  0.96
+  Wed      3,155       473  15.0%  13.8% to 16.3%  21.8%  0.92
+  Thu      2,925       460  15.7%  14.5% to 17.1%  20.2%  0.96
+  Fri      3,182       573  18.0%  16.7% to 19.4%  22.0%  1.10
+
+No-show rate by hour of day
+  Hour of day  Appts  No-shows   Rate    95% interval  Share  Lift
+  Before 9     2,272       362  15.9%  14.5% to 17.5%  15.7%  0.98
+  9-11         5,180       752  14.5%  13.6% to 15.5%  35.9%  0.89
+  12-13        2,094       328  15.7%  14.2% to 17.3%  14.5%  0.96
+  14 or later  4,900       913  18.6%  17.6% to 19.7%  33.9%  1.14
+
+No-show rate by lead time
+  Lead time   Appts  No-shows   Rate    95% interval  Share  Lift
+  0-3 days    1,130       103   9.1%   7.6% to 10.9%   7.8%  0.56
+  4-7 days    2,998       336  11.2%  10.1% to 12.4%  20.8%  0.69
+  8-14 days   4,254       576  13.5%  12.5% to 14.6%  29.4%  0.83
+  15-30 days  4,116       821  19.9%  18.8% to 21.2%  28.5%  1.22
+  31+ days    1,948       519  26.6%  24.7% to 28.7%  13.5%  1.63
+
+No-show rate by visit type
+  Visit type   Appts  No-shows   Rate    95% interval  Share  Lift
+  Annual exam  2,916       543  18.6%  17.3% to 20.1%  20.2%  1.14
+  Follow-up    6,498       990  15.2%  14.4% to 16.1%  45.0%  0.93
+  New patient  2,246       480  21.4%  19.7% to 23.1%  15.5%  1.31
+  Procedure    1,263       141  11.2%   9.5% to 13.0%   8.7%  0.68
+  Telehealth   1,523       201  13.2%  11.6% to 15.0%  10.5%  0.81
+
+No-show rate by payer
+  Payer       Appts  No-shows   Rate    95% interval  Share  Lift
+  Medicare    2,431       251  10.3%   9.2% to 11.6%  16.8%  0.63
+  Medicaid    3,758       813  21.6%  20.3% to 23.0%  26.0%  1.33
+  Commercial  5,699       790  13.9%  13.0% to 14.8%  39.5%  0.85
+  Self-pay    1,503       337  22.4%  20.4% to 24.6%  10.4%  1.38
+  Other       1,048       162  15.5%  13.4% to 17.8%   7.3%  0.95
+  Unknown         7         2  28.6%   8.2% to 64.1%   0.0%  1.75
+
+No-show rate by prior no-show history
+  Prior no-show history  Appts  No-shows   Rate    95% interval  Share  Lift
+  New patient            2,421       391  16.2%  14.7% to 17.7%  16.8%  0.99
+  No prior no-shows      6,720       675  10.0%   9.3% to 10.8%  46.5%  0.62
+  1 prior no-show        2,634       508  19.3%  17.8% to 20.8%  18.2%  1.18
+  2+ prior no-shows      2,671       781  29.2%  27.5% to 31.0%  18.5%  1.79
+
+Calibration of the model on the test period (equal-count bins)
+  Bin  Appts  Mean predicted  Observed       Gap
+  1      358            5.1%      3.4%  +1.8 pts
+  2      359            7.5%      6.4%  +1.1 pts
+  3      359            9.8%      8.4%  +1.5 pts
+  4      358           12.2%     13.7%  -1.5 pts
+  5      359           14.8%     11.7%  +3.1 pts
+  6      359           17.5%     11.4%  +6.1 pts
+  7      358           20.9%     19.6%  +1.4 pts
+  8      359           25.7%     19.5%  +6.2 pts
+  9      359           32.5%     29.8%  +2.7 pts
+  10     359           43.8%     42.6%  +1.2 pts
+
+Overbooking plan on the test period (expected overflow at most 0.1 patients per session)
+  Clinic  Sessions  Booked  Slots  Extra  Idle now  Idle plan  Overflow now  Overflow plan  Sessions overbooked
+  C01           78     797    936    180       280        129           0.0            2.6                   73
+  C02           78     792    936    211       309        140           0.0            3.6                   76
+  C03           78     659    780    159       248        118           0.0            2.5                   70
+  C04           78     505    624    120       194         90           0.0            0.3                   55
+  C05           78     483    624    147       223         98           0.0            0.4                   64
+  C06           78     351    468    135       208        103           0.1            1.3                   59
+  All          468   3,587  4,368    952     1,462        678           0.1           10.8                  397
+
+Fairness: calibration and error rates by group
+  Use these scores to offer reminder calls, transport help and easier rescheduling. Never use them to deny, delay or double-book care for a group. Overbooking by group is a known equity risk: patients the model rates as likely no-shows are the ones put in crowded sessions, so the exposure table below should be reviewed before any overbooking is switched on.
+
+  Age band
+  Age band  Appts  Observed  Predicted        Gap  Flagged    FPR    FNR       Review
+  0-17        659     15.5%      19.3%   +3.8 pts    39.8%  35.2%  35.3%  calibration
+  18-39     1,128     20.5%      20.1%   -0.4 pts    41.8%  36.1%  35.9%           ok
+  40-64     1,131     16.5%      19.1%   +2.6 pts    37.7%  32.3%  35.3%           ok
+  65+         667     11.4%      16.7%   +5.3 pts    27.7%  23.7%  40.8%  calibration
+  Unknown       2     50.0%      21.3%  -28.7 pts    50.0%   0.0%   0.0%    too small
+
+  Payer
+  Payer       Appts  Observed  Predicted        Gap  Flagged    FPR    FNR               Review
+  Medicare      583     11.8%      16.6%   +4.8 pts    27.3%  23.3%  43.5%          calibration
+  Medicaid      971     21.3%      20.9%   -0.5 pts    44.7%  39.8%  37.2%                   ok
+  Commercial  1,411     13.5%      18.0%   +4.5 pts    33.1%  28.1%  34.7%          calibration
+  Self-pay      367     23.2%      21.2%   -2.0 pts    49.3%  43.6%  31.8%  false positive rate
+  Other         252     17.9%      19.6%   +1.7 pts    41.3%  36.2%  35.6%                   ok
+  Unknown         3     33.3%      20.2%  -13.1 pts    33.3%   0.0%   0.0%            too small
+
+  Language
+  Language  Appts  Observed  Predicted       Gap  Flagged    FPR    FNR  Review
+  English   2,834     15.9%      18.8%  +3.0 pts    36.7%  31.6%  36.0%      ok
+  Spanish     483     18.6%      19.4%  +0.8 pts    38.3%  33.6%  41.1%      ok
+  Other       270     21.1%      19.8%  -1.4 pts    44.4%  37.6%  29.8%      ok
+
+Share of each group's appointments in sessions the plan overbooks
+  Age band  Appts  In overbooked sessions  Share  Ratio to all
+  0-17        659                     579  87.9%          1.05
+  18-39     1,128                     942  83.5%          0.99
+  40-64     1,131                     956  84.5%          1.01
+  65+         667                     534  80.1%          0.95
+  Unknown       2                       1  50.0%          0.60
+  Payer       Appts  In overbooked sessions   Share  Ratio to all
+  Medicare      583                     463   79.4%          0.95
+  Medicaid      971                     832   85.7%          1.02
+  Commercial  1,411                   1,206   85.5%          1.02
+  Self-pay      367                     306   83.4%          0.99
+  Other         252                     202   80.2%          0.95
+  Unknown         3                       3  100.0%          1.19
+  Language  Appts  In overbooked sessions  Share  Ratio to all
+  English   2,834                   2,373  83.7%          1.00
+  Spanish     483                     409  84.7%          1.01
+  Other       270                     230  85.2%          1.01
+
+Flags (62)
+  NS001-001  warning appointments:15583  APT008641  appointment id already used by an earlier row
+  NS001-002  warning appointments:15584  APT012082  appointment id already used by an earlier row
+  NS001-003  warning appointments:15585  APT000340  appointment id already used by an earlier row
+  NS001-004  warning appointments:15586  APT001302  appointment id already used by an earlier row
+  NS001-005  warning appointments:15587  APT005052  appointment id already used by an earlier row
+  NS002-001  error   appointments:241  APT000240  status is blank
+  NS002-002  error   appointments:699  APT000698  status is blank
+  NS002-003  error   appointments:1687  APT001686  status is blank
+  NS002-004  error   appointments:13697  APT013696  status is blank
+  NS003-001  error   appointments:4466  APT004465  status 'pending' is not one of completed, no_show, cancelled
+  NS003-002  error   appointments:5275  APT005274  status 'rescheduled' is not one of completed, no_show, cancelled
+  NS003-003  error   appointments:7324  APT007323  status 'tbd' is not one of completed, no_show, cancelled
+  ... 50 more (use the flags command)
