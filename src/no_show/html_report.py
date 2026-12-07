@@ -145,7 +145,7 @@ PCT = Callable[[float], str]
 
 
 def _pct(v: float) -> str:
-    return f"{100 * v:.1f}%"
+    return pct(v)
 
 
 def _e(v: object) -> str:

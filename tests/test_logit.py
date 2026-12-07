@@ -5,6 +5,27 @@ import pytest
 from no_show import logit
 
 
+@pytest.mark.parametrize("x,bits", [
+    (0.5, "0x1.a61298e1e069cp+0"), (-3.25, "0x1.3da368521902dp-5"),
+    (10.0, "0x1.5829dcf950560p+14"), (-700.0, "0x1.14f2b0fb9307fp-1010"),
+    (700.0, "0x1.d945df4f8ec8ep+1009"), (1.0, "0x1.5bf0a8b14576ap+1")])
+def test_exp_gives_the_same_bits_on_every_platform(x, bits):
+    # math.exp comes from the C library and differs in the last bit between Windows and Linux.
+    assert logit.exp(x).hex() == bits
+
+
+def test_exp_is_within_one_ulp_of_math_exp():
+    xs = [i / 7 for i in range(-4900, 4901)] + [-700.0, 700.0, 0.0, 1e-300, -1e-300]
+    for x in xs:
+        assert abs(logit.exp(x) - math.exp(x)) <= math.ulp(math.exp(x)), x
+    assert logit.exp(0.0) == 1.0 and logit.exp(800.0) == math.inf and logit.exp(-800.0) == 0.0
+
+
+def test_sigmoid_bits_are_fixed():
+    assert logit.sigmoid(0.3).hex() == "0x1.261d545e46a8bp-1"
+    assert logit.sigmoid(0.0) == 0.5
+
+
 def two_groups(rate_a=0.2, rate_b=0.5, n=1000):
     rows = []
     for g, rate in ((0, rate_a), (1, rate_b)):

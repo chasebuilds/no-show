@@ -266,7 +266,7 @@ ruff check .
 python -m pytest
 ```
 
-The suite has 859 tests (`tests/test_readme.py` asserts the README never claims more than the
+The suite has 876 tests (`tests/test_readme.py` asserts the README never claims more than the
 suite holds). The demo is deterministic (`random.Random(20261210)`); a test regenerates it and
 compares every file byte for byte with `examples/` and `docs/example-report.html`. The generator
 simulates 12 months of sessions across 6 clinics and about 2,400 patients with a latent

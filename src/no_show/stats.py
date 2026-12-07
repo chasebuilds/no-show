@@ -12,7 +12,7 @@ def safe_div(a: float, b: float) -> float | None:
 
 
 def mean(xs: Sequence[float]) -> float | None:
-    return sum(xs) / len(xs) if xs else None
+    return math.fsum(xs) / len(xs) if xs else None
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float | None, float | None]:
@@ -50,7 +50,7 @@ def auc(scores: Sequence[float], labels: Sequence[int]) -> float | None:
 def brier(probs: Sequence[float], labels: Sequence[int]) -> float | None:
     if not probs:
         return None
-    return sum((p - y) ** 2 for p, y in zip(probs, labels, strict=True)) / len(probs)
+    return math.fsum((p - y) * (p - y) for p, y in zip(probs, labels, strict=True)) / len(probs)
 
 
 @dataclass(frozen=True)
@@ -76,7 +76,7 @@ def calibration_bins(probs: Sequence[float], labels: Sequence[int], bins: int = 
         idx = order[b * n // bins:(b + 1) * n // bins]
         if not idx:
             continue
-        out.append(CalBin(len(out) + 1, len(idx), sum(probs[i] for i in idx) / len(idx),
+        out.append(CalBin(len(out) + 1, len(idx), math.fsum(probs[i] for i in idx) / len(idx),
                           sum(labels[i] for i in idx) / len(idx)))
     return out
 
@@ -111,5 +111,5 @@ def solve(a: list[list[float]], b: list[float]) -> list[float]:
                     m[r][k] -= f * m[c][k]
     x = [0.0] * n
     for r in range(n - 1, -1, -1):
-        x[r] = (m[r][n] - sum(m[r][k] * x[k] for k in range(r + 1, n))) / m[r][r]
+        x[r] = (m[r][n] - math.fsum(m[r][k] * x[k] for k in range(r + 1, n))) / m[r][r]
     return x

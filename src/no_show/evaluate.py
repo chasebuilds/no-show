@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from datetime import date
 
@@ -93,4 +92,4 @@ def coefficients(m: ModelResult) -> list[tuple[str, float, float | None]]:
 
 
 def _exp(x: float) -> float:
-    return math.exp(max(min(x, 50.0), -50.0))
+    return logit.exp(max(min(x, 50.0), -50.0))

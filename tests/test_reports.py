@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import re
 
 import pytest
 from helpers import appt, run
@@ -52,7 +53,7 @@ def test_json_is_valid_and_structured(demo_an):
     d = json.loads(rp.to_json(demo_an))
     assert d["synthetic"] is True and d["totals"]["flags"] == 62
     assert set(d["rules"]) == set(RULES)
-    assert d["model"]["auc_test"] == demo_an.model.auc_test
+    assert d["model"]["auc_test"] == round(demo_an.model.auc_test, rp.JSON_DECIMALS)
     assert len(d["model"]["calibration"]) == 10
     assert d["overbooking"]["total"]["extra_bookings"] == demo_an.plan_total.extra
     assert set(d["rates"]) >= {"clinic", "lead", "prior"}
@@ -132,6 +133,17 @@ def test_group_line_marks_small_and_review(demo_an):
     assert rp.group_line(small)[-1] == "too small"
     flagged = next(g for g in demo_an.groups if g.review)
     assert rp.group_line(flagged)[-1] == ", ".join(flagged.review)
+
+
+def test_tidy_rounds_floats_and_drops_negative_zero():
+    got = rp.tidy({"a": 0.12634445092375474, "b": [-1e-17, 2, True, None, "x"], "c": (1.5,)})
+    assert got == {"a": 0.1263444509, "b": [0.0, 2, True, None, "x"], "c": [1.5]}
+    assert json.dumps(rp.tidy(-0.0)) == "0.0"
+
+
+def test_json_floats_stop_at_ten_decimals(demo_an):
+    for m in re.finditer(r"-?\d+\.(\d+)", rp.to_json(demo_an)):
+        assert len(m.group(1)) <= rp.JSON_DECIMALS, m.group(0)
 
 
 def test_text_report_without_a_model_still_renders():

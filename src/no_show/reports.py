@@ -14,7 +14,7 @@ from no_show.evaluate import ModelResult, coefficients
 from no_show.model import Flag
 from no_show.quality import RULES
 from no_show.rates import DIMENSIONS, Row
-from no_show.util import iso, num, pct
+from no_show.util import iso, no_neg_zero, num, pct, signed
 
 NOTE = ("Synthetic data only. Rates describe the appointments in the file, not any real "
         "clinic. The model is for outreach (reminder calls, transport help, easier "
@@ -48,8 +48,8 @@ CAL_HEADERS = ["Bin", "Appts", "Mean predicted", "Observed", "Gap"]
 
 
 def cal_lines(m: ModelResult) -> list[list[str]]:
-    return [[str(b.bin), f"{b.n:,}", pct(b.mean_pred), pct(b.observed), f"{100 * b.gap:+.1f} pts"]
-            for b in m.calibration]
+    return [[str(b.bin), f"{b.n:,}", pct(b.mean_pred), pct(b.observed),
+             signed(100 * b.gap, 1) + " pts"] for b in m.calibration]
 
 
 CLINIC_HEADERS = ["Sessions", "Booked", "Slots", "Extra", "Idle now", "Idle plan",
@@ -68,7 +68,7 @@ GROUP_HEADERS = ["Appts", "Observed", "Predicted", "Gap", "Flagged", "FPR", "FNR
 
 def group_line(g: fr.GroupRow) -> list[str]:
     note = "too small" if g.small else ", ".join(g.review) or "ok"
-    gap = "-" if g.gap is None else f"{100 * g.gap:+.1f} pts"
+    gap = "-" if g.gap is None else signed(100 * g.gap, 1) + " pts"
     return [g.key, f"{g.n:,}", pct(g.observed), pct(g.mean_pred), gap, pct(g.flagged),
             pct(g.fpr), pct(g.fnr), note]
 
@@ -153,7 +153,7 @@ def _csv(headers: list[str], rows: list[list[object]]) -> str:
 
 
 def _f(x: float | None, nd: int = 4) -> str:
-    return "" if x is None else f"{x:.{nd}f}"
+    return "" if x is None else no_neg_zero(f"{x:.{nd}f}")
 
 
 def rates_csv(an: Analysis, dims: list[str] | None = None) -> str:
@@ -270,7 +270,25 @@ def to_json(an: Analysis) -> str:
                   for k, v in RULES.items()},
         "flags": [flag_dict(f) for f in an.flags],
     }
-    return json.dumps(out, indent=2) + "\n"
+    return json.dumps(tidy(out), indent=2) + "\n"
+
+
+JSON_DECIMALS = 10
+
+
+def tidy(x: object) -> object:
+    """Round every float to JSON_DECIMALS places and turn -0.0 into 0.0.
+
+    The digits past the tenth place are float noise, and they are where Python versions and
+    platforms disagree, so the JSON stops before them.
+    """
+    if isinstance(x, float):
+        return round(x, JSON_DECIMALS) + 0.0
+    if isinstance(x, dict):
+        return {k: tidy(v) for k, v in x.items()}
+    if isinstance(x, list | tuple):
+        return [tidy(v) for v in x]
+    return x
 
 
 def _clinic_dict(c: ob.ClinicPlan) -> dict[str, object]:

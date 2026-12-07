@@ -65,6 +65,15 @@ def test_auc_matches_pairwise_count():
     assert auc(s, y) == pytest.approx(wins / (len(pos) * len(neg)))
 
 
+def test_sums_are_exact_on_every_python():
+    # Left-to-right float addition (Python 3.11's sum()) gives 0.23000000000000004 and
+    # 0.9999999999999999 / 4 here; 3.12+ compensates. fsum is correctly rounded everywhere.
+    probs = [0.1, 0.1, 0.1, 0.7]
+    assert brier(probs, [0, 1, 0, 1]) == 0.23
+    assert mean([0.1, 0.7, 0.1, 0.1]) == 0.25
+    assert calibration_bins([0.1, 0.7, 0.1, 0.1], [0, 1, 0, 0], 1)[0].mean_pred == 0.25
+
+
 def test_brier():
     assert brier([], []) is None
     assert brier([1.0, 0.0], [1, 0]) == 0.0

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
+from math import fsum
 
 from no_show.evaluate import Scored
 from no_show.model import Clinic, Policy
@@ -18,9 +19,9 @@ def expected_idle_overflow(shows: list[float], slots: int) -> tuple[float, float
     follows the exact Poisson-binomial distribution; nothing is simulated.
     """
     pmf = pb_pmf(shows)
-    idle = sum((slots - s) * m for s, m in enumerate(pmf) if s < slots)
-    over = sum((s - slots) * m for s, m in enumerate(pmf) if s > slots)
-    p_over = sum(m for s, m in enumerate(pmf) if s > slots)
+    idle = fsum((slots - s) * m for s, m in enumerate(pmf) if s < slots)
+    over = fsum((s - slots) * m for s, m in enumerate(pmf) if s > slots)
+    p_over = fsum(m for s, m in enumerate(pmf) if s > slots)
     return idle, over, p_over
 
 
@@ -90,7 +91,7 @@ def plan_sessions(scored: list[Scored], clinics: dict[str, Clinic],
         x = recommend_extra(shows, ex, slots, pol.overbook_threshold, pol.max_extra)
         i0, o0, p0 = expected_idle_overflow(shows, slots)
         i1, o1, p1 = expected_idle_overflow(shows + [ex] * x, slots)
-        plans.append(Plan(key[0], key[1], key[2], slots, len(rows), sum(shows) / len(shows),
+        plans.append(Plan(key[0], key[1], key[2], slots, len(rows), fsum(shows) / len(shows),
                           x, i0, o0, p0, i1, o1, p1,
                           sum(1 for s in rows if not s.visit.no_show)))
     return plans
@@ -122,8 +123,8 @@ def by_clinic(plans: list[Plan]) -> list[ClinicPlan]:
         ps = groups[c]
         out.append(ClinicPlan(
             c, len(ps), sum(p.booked for p in ps), sum(p.slots for p in ps),
-            sum(p.extra for p in ps), sum(p.idle0 for p in ps), sum(p.over0 for p in ps),
-            sum(p.idle for p in ps), sum(p.over for p in ps),
+            sum(p.extra for p in ps), fsum(p.idle0 for p in ps), fsum(p.over0 for p in ps),
+            fsum(p.idle for p in ps), fsum(p.over for p in ps),
             sum(1 for p in ps if p.extra > 0), sum(1 for p in ps if p.overbooked),
             sum(p.actual_idle for p in ps),
             sum(p.actual_over for p in ps)))
@@ -134,8 +135,8 @@ def total(plans: list[Plan]) -> ClinicPlan:
     rows = by_clinic(plans)
     return ClinicPlan(
         "All", sum(r.sessions for r in rows), sum(r.booked for r in rows),
-        sum(r.slots for r in rows), sum(r.extra for r in rows), sum(r.idle0 for r in rows),
-        sum(r.over0 for r in rows), sum(r.idle for r in rows), sum(r.over for r in rows),
+        sum(r.slots for r in rows), sum(r.extra for r in rows), fsum(r.idle0 for r in rows),
+        fsum(r.over0 for r in rows), fsum(r.idle for r in rows), fsum(r.over for r in rows),
         sum(r.sessions_with_extra for r in rows), sum(r.sessions_overbooked for r in rows),
         sum(r.actual_idle for r in rows),
         sum(r.actual_over for r in rows))

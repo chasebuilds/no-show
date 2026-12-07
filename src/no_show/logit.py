@@ -12,11 +12,34 @@ from dataclasses import dataclass
 
 from no_show.stats import solve
 
+_LN2_HI = 6.93147180369123816490e-01  # ln 2 split in two (fdlibm): k * _LN2_HI is exact
+_LN2_LO = 1.90821492927058770002e-10
+_INV_LN2 = 1.44269504088896338700e+00
+
+
+def exp(x: float) -> float:
+    """e**x from + - * / and ldexp only, so every platform returns the same bits.
+
+    math.exp comes from the C library and differs in the last bit between Windows and Linux,
+    which moved the model's coefficients and the overbooking plan. This is within 2 ulp of the
+    true value for |x| <= 700, which is all the model uses.
+    """
+    if x > 709.0:
+        return math.inf
+    if x < -745.0:
+        return 0.0
+    k = round(x * _INV_LN2)
+    r = (x - k * _LN2_HI) - k * _LN2_LO  # |r| <= 0.35
+    p = 1.0
+    for n in range(18, 0, -1):  # Taylor series by Horner; the 18th term is below 1e-20
+        p = 1.0 + r * p / n
+    return math.ldexp(p, k)
+
 
 def sigmoid(z: float) -> float:
     if z >= 0:
-        return 1.0 / (1.0 + math.exp(-min(z, 700.0)))
-    e = math.exp(max(z, -700.0))
+        return 1.0 / (1.0 + exp(-min(z, 700.0)))
+    e = exp(max(z, -700.0))
     return e / (1.0 + e)
 
 
@@ -29,7 +52,7 @@ class Fit:
 
 
 def predict(beta: Sequence[float], idx: Sequence[int]) -> float:
-    return sigmoid(sum(beta[i] for i in idx))
+    return sigmoid(math.fsum(beta[i] for i in idx))
 
 
 def fit(rows: Sequence[tuple[Sequence[int], int]], p: int, ridge: float = 1.0,

@@ -11,6 +11,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
+from math import fsum
 
 from no_show.evaluate import Scored
 from no_show.model import AGE_BANDS, LANGUAGES, PAYERS, UNKNOWN, Policy
@@ -70,7 +71,7 @@ def group_rows(scored: list[Scored], pol: Policy) -> list[GroupRow]:
             fpr = _rate(sum(1 for s in rows if not s.y and s.p >= t), shows)
             fnr = _rate(sum(1 for s in rows if s.y and s.p < t), ns)
             obs = safe_div(ns, n)
-            pred = safe_div(sum(s.p for s in rows), n)
+            pred = safe_div(fsum(s.p for s in rows), n)
             gap = None if obs is None or pred is None else pred - obs
             small = n < pol.min_group
             why = []
