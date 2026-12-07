@@ -963,7 +963,8 @@
         "expected_idle_plan": 129.27727102585524,
         "expected_overflow_now": 0,
         "expected_overflow_plan": 2.6479424319153306,
-        "sessions_overbooked": 73,
+        "sessions_with_extra": 73,
+        "sessions_overbooked": 43,
         "actual_idle": 271,
         "actual_overflow": 0
       },
@@ -977,7 +978,8 @@
         "expected_idle_plan": 139.60742462650774,
         "expected_overflow_now": 0,
         "expected_overflow_plan": 3.6115806549992175,
-        "sessions_overbooked": 76,
+        "sessions_with_extra": 76,
+        "sessions_overbooked": 65,
         "actual_idle": 285,
         "actual_overflow": 0
       },
@@ -991,7 +993,8 @@
         "expected_idle_plan": 118.12257896853342,
         "expected_overflow_now": 0,
         "expected_overflow_plan": 2.5469365362397367,
-        "sessions_overbooked": 70,
+        "sessions_with_extra": 70,
+        "sessions_overbooked": 38,
         "actual_idle": 223,
         "actual_overflow": 0
       },
@@ -1005,7 +1008,8 @@
         "expected_idle_plan": 89.9308703333767,
         "expected_overflow_now": 0,
         "expected_overflow_plan": 0.26529759048642454,
-        "sessions_overbooked": 55,
+        "sessions_with_extra": 55,
+        "sessions_overbooked": 3,
         "actual_idle": 185,
         "actual_overflow": 0
       },
@@ -1019,7 +1023,8 @@
         "expected_idle_plan": 97.53482879012708,
         "expected_overflow_now": 0,
         "expected_overflow_plan": 0.43534897984560345,
-        "sessions_overbooked": 64,
+        "sessions_with_extra": 64,
+        "sessions_overbooked": 6,
         "actual_idle": 212,
         "actual_overflow": 0
       },
@@ -1033,7 +1038,8 @@
         "expected_idle_plan": 103.30475564291493,
         "expected_overflow_now": 0.057636911849704126,
         "expected_overflow_plan": 1.2887469145229065,
-        "sessions_overbooked": 59,
+        "sessions_with_extra": 59,
+        "sessions_overbooked": 18,
         "actual_idle": 202,
         "actual_overflow": 0
       }
@@ -1048,7 +1054,8 @@
       "expected_idle_plan": 677.777729387315,
       "expected_overflow_now": 0.057636911849704126,
       "expected_overflow_plan": 10.795853108009219,
-      "sessions_overbooked": 397,
+      "sessions_with_extra": 397,
+      "sessions_overbooked": 173,
       "actual_idle": 1378,
       "actual_overflow": 0
     }
@@ -1241,113 +1248,113 @@
         "group": "age-band",
         "key": "0-17",
         "n": 659,
-        "in_overbooked": 579,
-        "share": 0.8786039453717754,
-        "ratio": 1.0463321221940765
+        "in_overbooked": 334,
+        "share": 0.5068285280728376,
+        "ratio": 1.1194543905155594
       },
       {
         "group": "age-band",
         "key": "18-39",
         "n": 1128,
-        "in_overbooked": 942,
-        "share": 0.8351063829787234,
-        "ratio": 0.9945307422791105
+        "in_overbooked": 496,
+        "share": 0.4397163120567376,
+        "ratio": 0.9712206966425602
       },
       {
         "group": "age-band",
         "key": "40-64",
         "n": 1131,
-        "in_overbooked": 956,
-        "share": 0.8452696728558797,
-        "ratio": 1.0066342352370652
+        "in_overbooked": 512,
+        "share": 0.4526967285587975,
+        "ratio": 0.9998911116628119
       },
       {
         "group": "age-band",
         "key": "65+",
         "n": 667,
-        "in_overbooked": 534,
-        "share": 0.800599700149925,
-        "ratio": 0.9534366282993961
+        "in_overbooked": 282,
+        "share": 0.42278860569715143,
+        "ratio": 0.9338317294554693
       },
       {
         "group": "age-band",
         "key": "Unknown",
         "n": 2,
-        "in_overbooked": 1,
-        "share": 0.5,
-        "ratio": 0.5954515272244356
+        "in_overbooked": 0,
+        "share": 0.0,
+        "ratio": 0.0
       },
       {
         "group": "payer",
         "key": "Medicare",
         "n": 583,
-        "in_overbooked": 463,
-        "share": 0.7941680960548885,
-        "ratio": 0.9457772113376113
+        "in_overbooked": 245,
+        "share": 0.4202401372212693,
+        "ratio": 0.9282028154019045
       },
       {
         "group": "payer",
         "key": "Medicaid",
         "n": 971,
-        "in_overbooked": 832,
-        "share": 0.8568486096807415,
-        "ratio": 1.0204236264690636
+        "in_overbooked": 457,
+        "share": 0.470648815653965,
+        "ratio": 1.039542673491855
       },
       {
         "group": "payer",
         "key": "Commercial",
         "n": 1411,
-        "in_overbooked": 1206,
-        "share": 0.8547129695251595,
-        "ratio": 1.0178802860845775
+        "in_overbooked": 632,
+        "share": 0.44790928419560594,
+        "ratio": 0.9893168734049498
       },
       {
         "group": "payer",
         "key": "Self-pay",
         "n": 367,
-        "in_overbooked": 306,
-        "share": 0.8337874659400545,
-        "ratio": 0.992960039949195
+        "in_overbooked": 179,
+        "share": 0.4877384196185286,
+        "ratio": 1.0772892310170332
       },
       {
         "group": "payer",
         "key": "Other",
         "n": 252,
-        "in_overbooked": 202,
-        "share": 0.8015873015873016,
-        "ratio": 0.954612765867746
+        "in_overbooked": 110,
+        "share": 0.4365079365079365,
+        "ratio": 0.9641342169051528
       },
       {
         "group": "payer",
         "key": "Unknown",
         "n": 3,
-        "in_overbooked": 3,
-        "share": 1.0,
-        "ratio": 1.1909030544488712
+        "in_overbooked": 1,
+        "share": 0.3333333333333333,
+        "ratio": 0.7362479474548439
       },
       {
         "group": "language",
         "key": "English",
         "n": 2834,
-        "in_overbooked": 2373,
-        "share": 0.837332392378264,
-        "ratio": 0.9971817036722552
+        "in_overbooked": 1268,
+        "share": 0.44742413549753,
+        "ratio": 0.9882453042054434
       },
       {
         "group": "language",
         "key": "Spanish",
         "n": 483,
-        "in_overbooked": 409,
-        "share": 0.8467908902691511,
-        "ratio": 1.008445857701011
+        "in_overbooked": 225,
+        "share": 0.4658385093167702,
+        "ratio": 1.0289179389896888
       },
       {
         "group": "language",
         "key": "Other",
         "n": 270,
-        "in_overbooked": 230,
-        "share": 0.8518518518518519,
-        "ratio": 1.0144729723082977
+        "in_overbooked": 131,
+        "share": 0.48518518518518516,
+        "ratio": 1.0716497901842728
       }
     ]
   },

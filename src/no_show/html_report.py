@@ -74,7 +74,7 @@ margin-bottom:18px;backdrop-filter:blur(18px) saturate(140%);
 .tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .tile .v{font-size:22px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
 .tile.hi .v{color:var(--accent)}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}.chart>svg{display:block;min-width:560px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--track);vertical-align:top}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -164,7 +164,7 @@ def _rows(cells: list[list[str]], left: int = 1) -> str:
 
 
 def _table(headers: list[str], cells: list[list[str]], left: int = 1) -> str:
-    head = "".join(f'<th class="{"" if i < left else "n"}">{_e(h)}</th>'
+    head = "".join(f'<th scope="col" class="{"" if i < left else "n"}">{_e(h)}</th>'
                    for i, h in enumerate(headers))
     return (f'<div class="scroll"><table><thead><tr>{head}</tr></thead>'
             f"<tbody>{_rows(cells, left)}</tbody></table></div>")
@@ -205,8 +205,8 @@ def line_chart(points: list[tuple[str, float]], aria: str, unit: str, nd: int = 
     def y(v: float) -> float:
         return top + ph * (1 - (v - ymin) / (ymax - ymin))
 
-    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{_e(aria)}" '
-             'xmlns="http://www.w3.org/2000/svg">']
+    parts = [f'<div class="scroll chart"><svg viewBox="0 0 {w} {h}" width="100%" '
+             f'role="img" aria-label="{_e(aria)}" xmlns="http://www.w3.org/2000/svg">']
     for k in range(5):
         v = ymin + (ymax - ymin) * k / 4
         parts.append(f'<line class="axis" x1="{left}" x2="{w - right}" y1="{y(v):.1f}" '
@@ -222,7 +222,7 @@ def line_chart(points: list[tuple[str, float]], aria: str, unit: str, nd: int = 
         parts.append(f'<circle class="dot" cx="{x(i):.1f}" cy="{y(v):.1f}" r="2.8">'
                      f"<title>{_e(lab)}: {v:,.{nd}f}</title></circle>")
     parts.append(f'<text class="muted" x="{left}" y="12">{_e(unit)} (axis does not start at '
-                 "zero)</text></svg>")
+                 "zero)</text></svg></div>")
     return "".join(parts)
 
 
@@ -240,7 +240,8 @@ def hbars(rows: list[tuple[str, float, float | None]], aria: str,
     def wd(v: float) -> float:
         return max(1.0, plot_w * max(v, 0.0) / top)
 
-    parts = [f'<svg viewBox="0 0 {width} {height}" width="100%" role="img" '
+    parts = [f'<div class="scroll chart"><svg viewBox="0 0 {width} {height}" width="100%" '
+             'role="img" '
              f'aria-label="{_e(aria)}" xmlns="http://www.w3.org/2000/svg">']
     for i, (label, v, v2) in enumerate(rows):
         yy = 4 + i * bh
@@ -260,7 +261,7 @@ def hbars(rows: list[tuple[str, float, float | None]], aria: str,
                          f"{_e(label)} {names[1]}: {fmt(v2)}</title></rect>"
                          f'<text class="muted" x="{left + wd(max(v, v2)) + 6:.1f}" '
                          f'y="{yy + bh / 2 + 3:.1f}">{fmt(v)}{sep}{fmt(v2)}</text>')
-    parts.append("</svg>")
+    parts.append("</svg></div>")
     return "".join(parts)
 
 
@@ -278,7 +279,8 @@ def reliability(bins: list[CalBin]) -> str:
     def y(v: float) -> float:
         return top + ph * (1 - v / top_v)
 
-    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:640px" role="img" '
+    parts = [f'<div class="scroll chart"><svg viewBox="0 0 {w} {h}" width="100%" '
+             'style="max-width:640px" role="img" '
              'aria-label="Reliability chart: predicted against observed no-show rate" '
              'xmlns="http://www.w3.org/2000/svg">']
     for k in range(5):
@@ -299,7 +301,7 @@ def reliability(bins: list[CalBin]) -> str:
     parts.append(f'<text class="muted" x="{left + pw / 2:.1f}" y="{h - 6}" '
                  'text-anchor="middle">mean predicted no-show rate</text>'
                  f'<text class="muted" x="{left}" y="12">observed no-show rate '
-                 "(dashed line: perfect calibration)</text></svg>")
+                 "(dashed line: perfect calibration)</text></svg></div>")
     return "".join(parts)
 
 
@@ -372,10 +374,13 @@ def _overbook_tab(an: Analysis) -> str:
         "distribution of arrivals (no Monte Carlo). It recommends the most extra bookings "
         f"(up to {pol.max_extra}) that keep the expected overflow at or under "
         f"{pol.overbook_threshold:g} patients for that session. Extra patients are assumed "
-        "to show at their clinic's training-period rate. Overflow patients are people who show "
-        "up with no slot left.</p>"
+        "to show at their clinic's training-period rate. An extra booking first fills a slot "
+        "left open (for example by a cancellation); only a session booked past its slot "
+        "capacity is overbooked. Overflow patients are people who show up with no slot "
+        "left.</p>"
         f'<div class="tiles">{_tile("Extra bookings", f"{tot.extra:,}", True)}'
-        f'{_tile("Sessions overbooked", f"{tot.sessions_overbooked:,} of {tot.sessions:,}")}'
+        f'{_tile("Sessions with extra", f"{tot.sessions_with_extra:,} of {tot.sessions:,}")}'
+        f'{_tile("Sessions past capacity", f"{tot.sessions_overbooked:,} of {tot.sessions:,}")}'
         f'{_tile("Idle slots now", f"{tot.idle0:,.0f}")}'
         f'{_tile("Idle slots, plan", f"{tot.idle:,.0f}", True)}'
         f'{_tile("Overflow now", num(tot.over0, 1))}'
@@ -415,8 +420,9 @@ def _fairness_tab(an: Analysis) -> str:
                     names=("false positive", "false negative"))
             + _table([label, *GROUP_HEADERS], [group_line(g) for g in gs]) + "</div>")
     out.append('<div class="panel"><h2>Who sits in overbooked sessions</h2><p class="note">Share '
-               "of each group's test appointments that fall in a session where the plan adds "
-               "bookings. A ratio far from 1.00 means one group carries the crowding.</p>")
+               "of each group's test appointments that fall in a session the plan books past "
+               "its slot capacity, where an overflow patient is possible. A ratio far from 1.00 "
+               "means one group carries the crowding.</p>")
     for dim, (label, _, _) in fr.GROUPS.items():
         out.append(_table([label, *EXPOSURE_HEADERS],
                           [exposure_line(e) for e in an.exposure if e.dim == dim]))
@@ -431,8 +437,10 @@ def _rule_table(an: Analysis) -> str:
         rows.append(f'<tr><td class="mono">{rule}</td><td>{_e(title)}</td>'
                     f'<td><span class="sev {sev}">{sev}</span></td>'
                     f'<td class="n">{n}</td></tr>')
-    return ('<div class="scroll"><table><thead><tr><th>Rule</th><th>What</th><th>Severity</th>'
-            f'<th class="n">Flags</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    return ('<div class="scroll"><table><thead><tr><th scope="col">Rule</th>'
+            '<th scope="col">What</th><th scope="col">Severity</th>'
+            f'<th scope="col" class="n">Flags</th></tr></thead><tbody>{"".join(rows)}'
+            '</tbody></table></div>')
 
 
 def _flag_table(an: Analysis) -> str:
@@ -446,8 +454,9 @@ def _flag_table(an: Analysis) -> str:
         f'<td class="mono">{_e(f.subject)}</td><td class="detail">{_e(f.message)}</td></tr>'
         for f in an.flags)
     return (f'<div class="filters" id="rfilter">{buttons}</div><div class="scroll">'
-            '<table id="flagtable"><thead><tr><th>ID</th><th>Severity</th><th>Flag</th>'
-            '<th>Where</th><th>Subject</th><th>Detail</th></tr>'
+            '<table id="flagtable"><thead><tr><th scope="col">ID</th><th scope="col">Severity</th>'
+            '<th scope="col">Flag</th><th scope="col">Where</th><th scope="col">Subject</th>'
+            '<th scope="col">Detail</th></tr>'
             f'</thead><tbody>{rows}</tbody></table></div>')
 
 

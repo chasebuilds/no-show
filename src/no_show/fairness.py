@@ -1,4 +1,5 @@
-"""Fairness checks by age band, payer and language, plus who sits in overbooked sessions.
+"""Fairness checks by age band, payer and language, plus who sits in overbooked sessions
+(sessions the plan books past their slot capacity).
 
 These checks exist so the model supports outreach (reminder calls, transport help, flexible
 scheduling). They are never a basis to deny or delay care.
@@ -93,13 +94,13 @@ class Exposure:
     dim: str
     key: str
     n: int
-    in_overbooked: int  # appointments sitting in sessions where the plan adds bookings
+    in_overbooked: int  # appointments in sessions the plan books past slot capacity
     share: float | None  # in_overbooked / n
     ratio: float | None  # share divided by the all-patients share
 
 
 def exposure_rows(scored: list[Scored], plans: list[Plan]) -> list[Exposure]:
-    over: dict[tuple[str, date, str], bool] = {(p.clinic, p.day, p.half): p.extra > 0
+    over: dict[tuple[str, date, str], bool] = {(p.clinic, p.day, p.half): p.overbooked
                                                for p in plans}
     overall = safe_div(sum(1 for s in scored if over.get(s.visit.session)), len(scored))
     out = []

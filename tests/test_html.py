@@ -45,6 +45,12 @@ def test_charts_are_inline_svg_with_labels(html):
     assert all("role=\"img\"" in s and "aria-label=" in s for s in svgs)
 
 
+def test_charts_and_tables_scroll_on_their_own_and_headers_have_scope(html):
+    assert html.count("<svg") == html.count('<div class="scroll chart"><svg')
+    assert html.count("<table") == html.count('<div class="scroll"><table')
+    assert "<th>" not in html and html.count("<th ") == html.count('<th scope="col"')
+
+
 def test_reliability_chart_present(html):
     assert "Reliability chart" in html and 'class="dia"' in html
 
@@ -91,7 +97,8 @@ def test_no_em_dash(html):
 
 def test_line_chart_basic_and_empty():
     svg = line_chart([("2026-01", 10.0), ("2026-02", 12.0)], "aria text", "unit")
-    assert svg.startswith("<svg") and "aria text" in svg and "<path" in svg
+    assert svg.startswith('<div class="scroll chart"><svg')
+    assert "aria text" in svg and "<path" in svg
     assert "No data" in line_chart([], "a", "u")
 
 

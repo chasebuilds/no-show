@@ -49,13 +49,12 @@ def analyze(ds: Dataset, as_of: date) -> Analysis:
     exposure: list[fr.Exposure] = []
     if model:
         train = [v for v in visits if v.day < model.split]
-        overall_show = 1 - model.base_train
         by_clinic: dict[str, list[int]] = defaultdict(lambda: [0, 0])
         for v in train:
             by_clinic[v.clinic][0] += 1
             by_clinic[v.clinic][1] += v.y
-        extra_show = {c: 1 - (safe_div(by_clinic[c][1], by_clinic[c][0]) or 1 - overall_show)
-                      for c in ck.clinics}
+        clinic_ns = {c: safe_div(by_clinic[c][1], by_clinic[c][0]) for c in ck.clinics}
+        extra_show = {c: 1 - (model.base_train if r is None else r) for c, r in clinic_ns.items()}
         plans = ob.plan_sessions(model.scored, ck.clinics, extra_show, pol)
         groups = fr.group_rows(model.scored, pol)
         exposure = fr.exposure_rows(model.scored, plans)

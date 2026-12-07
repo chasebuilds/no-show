@@ -223,7 +223,7 @@ def build_parser() -> argparse.ArgumentParser:
     g = sub.add_parser("fairness", help="calibration and error rates by group, as CSV")
     data_args(g)
     g.add_argument("--exposure", action="store_true",
-                   help="who sits in overbooked sessions instead")
+                   help="who sits in sessions booked past capacity instead")
     g.set_defaults(func=cmd_fairness)
 
     s = sub.add_parser("scores", help="predicted no-show risk for every test appointment")

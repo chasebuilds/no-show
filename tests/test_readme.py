@@ -149,7 +149,8 @@ def test_demo_what_it_answers_numbers(demo_an):
     d8 = m.calibration[7]
     assert (round(100 * d8.mean_pred, 1), round(100 * d8.observed, 1)) == (25.7, 19.5)
     p = an.plan_total
-    assert (p.extra, p.sessions_overbooked, p.sessions) == (952, 397, 468)
+    assert (p.extra, p.sessions_with_extra, p.sessions_overbooked, p.sessions) == \
+        (952, 397, 173, 468)
     assert (round(p.idle0), round(p.idle), round(p.over0, 1), round(p.over, 1)) == \
         (1462, 678, 0.1, 10.8)
     assert (an.policy.max_extra, an.policy.overbook_threshold) == (4, 0.10)

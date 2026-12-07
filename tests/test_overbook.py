@@ -5,6 +5,7 @@ from helpers import CLINICS, policy, visit
 
 from no_show.evaluate import Scored
 from no_show.overbook import (
+    Plan,
     by_clinic,
     expected_idle_overflow,
     plan_sessions,
@@ -158,7 +159,8 @@ def test_by_clinic_and_total_add_up():
     assert t.clinic == "All" and t.sessions == 6
     assert t.extra == sum(c.extra for c in cps) == sum(p.extra for p in plans)
     assert t.idle == pytest.approx(sum(p.idle for p in plans))
-    assert t.sessions_overbooked == sum(1 for p in plans if p.extra)
+    assert t.sessions_with_extra == sum(1 for p in plans if p.extra)
+    assert t.sessions_overbooked == sum(1 for p in plans if p.booked + p.extra > p.slots)
 
 
 def test_empty_plans():
@@ -188,3 +190,11 @@ def test_demo_only_planted_sessions_exceed_slots_in_test(demo_an):
 def test_demo_expected_idle_tracks_actual_idle(demo_an):
     t = demo_an.plan_total
     assert abs(t.idle0 - t.actual_idle) / t.actual_idle < 0.15
+
+
+def test_extra_booking_into_an_open_slot_is_not_overbooking():
+    def p(booked, extra):
+        return Plan("C1", date(2026, 9, 1), "AM", 3, booked, 0.8, extra, 0, 0, 0, 0, 0, 0, 0)
+
+    assert not p(2, 1).overbooked and not p(3, 0).overbooked
+    assert p(2, 2).overbooked and p(4, 0).overbooked

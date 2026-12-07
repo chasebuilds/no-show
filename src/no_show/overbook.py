@@ -58,6 +58,15 @@ class Plan:
     actual_shows: int
 
     @property
+    def overbooked(self) -> bool:
+        """True when the plan books more patients than the session has slots.
+
+        Extra bookings that only fill open slots (booked below capacity) are not overbooking:
+        nobody can be left without a slot by them.
+        """
+        return self.booked + self.extra > self.slots
+
+    @property
     def actual_idle(self) -> int:
         return max(0, self.slots - self.actual_shows)
 
@@ -98,7 +107,8 @@ class ClinicPlan:
     over0: float
     idle: float
     over: float
-    sessions_overbooked: int
+    sessions_with_extra: int  # sessions where the plan adds any booking
+    sessions_overbooked: int  # sessions the plan books past their slot capacity
     actual_idle: int
     actual_over: int
 
@@ -114,7 +124,8 @@ def by_clinic(plans: list[Plan]) -> list[ClinicPlan]:
             c, len(ps), sum(p.booked for p in ps), sum(p.slots for p in ps),
             sum(p.extra for p in ps), sum(p.idle0 for p in ps), sum(p.over0 for p in ps),
             sum(p.idle for p in ps), sum(p.over for p in ps),
-            sum(1 for p in ps if p.extra > 0), sum(p.actual_idle for p in ps),
+            sum(1 for p in ps if p.extra > 0), sum(1 for p in ps if p.overbooked),
+            sum(p.actual_idle for p in ps),
             sum(p.actual_over for p in ps)))
     return out
 
@@ -125,5 +136,6 @@ def total(plans: list[Plan]) -> ClinicPlan:
         "All", sum(r.sessions for r in rows), sum(r.booked for r in rows),
         sum(r.slots for r in rows), sum(r.extra for r in rows), sum(r.idle0 for r in rows),
         sum(r.over0 for r in rows), sum(r.idle for r in rows), sum(r.over for r in rows),
-        sum(r.sessions_overbooked for r in rows), sum(r.actual_idle for r in rows),
+        sum(r.sessions_with_extra for r in rows), sum(r.sessions_overbooked for r in rows),
+        sum(r.actual_idle for r in rows),
         sum(r.actual_over for r in rows))

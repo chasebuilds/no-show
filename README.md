@@ -28,7 +28,7 @@ the generator. Do not put real patient data into the demo folders, an issue or a
 easier rescheduling. It must never be used to deny, delay or double-book care for a person or a
 group. Overbooking by group is a known equity risk, because the patients rated as likely
 no-shows are the ones placed in crowded sessions. Read the fairness tab before switching any
-overbooking on, and review who sits in the overbooked sessions.
+overbooking on, and review who sits in the sessions booked past capacity.
 
 ![Overview of the no-show report, light theme](docs/overview-light.png)
 
@@ -42,7 +42,7 @@ Numbers below are from the committed synthetic demo.
 
 - What is the no-show rate and what drives it? 16.3% of 14,446 counted appointments (2,355 no-shows). Lead time is the clearest driver: 9.1% at 0-3 days, 26.6% at 31+ days. Patients with 2+ prior no-shows miss 29.2% of visits against 10.0% for patients with prior visits and no no-shows. Medicaid is 21.6% against 10.3% for Medicare, and Behavioral Health (C06) is 22.2% against 12.8% in Cardiology (C04).
 - How well can a model predict it? Fit on 10,859 appointments before 2026-09-01, scored on 3,587 from that date: AUC 0.716 (0.695 on the training rows) and Brier score 0.1263 against 0.1388 for always predicting the base rate. The signal is real but modest, and the deciles lean high: the model predicts 25.7% in the eighth decile where 19.5% no-showed.
-- How many extra bookings can the clinics add? 952 extra bookings across 397 of 468 test sessions, at most 4 per session and at most 0.10 expected overflow patients per session. Expected idle slots fall from 1,462 to 678 and expected overflow rises from 0.1 to 10.8 patients over the three test months.
+- How many extra bookings can the clinics add? 952 extra bookings across 397 of 468 test sessions, at most 4 per session and at most 0.10 expected overflow patients per session. Most of them fill slots left open; 173 sessions end up booked past capacity. Expected idle slots fall from 1,462 to 678 and expected overflow rises from 0.1 to 10.8 patients over the three test months.
 - Is the model fair across groups? It never sees payer, age or language, and it over-predicts for patients 65 and older (+5.3 points) and Medicare patients (+4.8 points); Self-pay patients get a false positive rate of 43.6%, flagged for review. These groups are reviewed for outreach fairness, not used to decide who gets care.
 - Which records need review first? 15,586 appointments were read, 14,446 counted, 34 left out and 1,106 cancelled (not counted); 62 flags (31 error, 31 warning) cover every rule.
 
@@ -75,7 +75,7 @@ no-show model demo-data --show coefficients    # coefficients and odds ratios as
 no-show overbook demo-data --by session        # one plan row per clinic session
 no-show overbook demo-data --threshold 0.05 --max-extra 2
 no-show fairness demo-data                     # calibration and error rates by group
-no-show fairness demo-data --exposure          # who sits in overbooked sessions
+no-show fairness demo-data --exposure          # who sits in sessions booked past capacity
 no-show flags demo-data --rule NS006           # data-quality flags, one rule
 no-show scores demo-data -o scores.csv         # predicted risk for every test appointment
 ```
@@ -166,13 +166,15 @@ period is the last 3 months of the data. Defaults when a key is absent: `thresho
    the largest number of extra bookings, up to `max_extra`, whose expected overflow stays at or
    under `threshold`. Extra patients are assumed to show at their clinic's training-period rate.
    Expected overflow never falls as bookings are added, so the scan stops at the first miss.
+   An extra booking in a session booked below capacity first fills an open slot; a session
+   counts as overbooked only when booked plus extra exceeds its slots.
 7. **Fairness.** For age band, payer and language, on the test rows: observed against mean
    predicted no-show rate (the calibration gap), the share flagged for outreach at or above
    `outreach_threshold`, the false positive rate (flagged among patients who came) and the false
    negative rate (not flagged among patients who no-showed). A group is marked for review when
    its calibration gap or an error rate differs by more than the tolerance; groups under
    `min_group` appointments are shown but not judged. A separate table shows the share of each
-   group's appointments that sit in sessions where the plan adds bookings.
+   group's appointments that sit in sessions the plan books past capacity.
 
 ## Flags
 
@@ -251,7 +253,7 @@ Summary
   Model train / test           10,859 before 2026-09-01 / 3,587 from 2026-09-01
   AUC test (train)             0.716 (0.695)
   Brier test / constant rate   0.1263 / 0.1388
-  Overbooking plan             952 extra bookings in 397 of 468 sessions
+  Overbooking plan             952 extra bookings in 397 of 468 sessions (173 past capacity)
   Flags                        62 (31 error, 31 warning)
 ```
 <!-- sample-end -->
@@ -264,7 +266,7 @@ ruff check .
 python -m pytest
 ```
 
-The suite has 850 tests (`tests/test_readme.py` asserts the README never claims more than the
+The suite has 859 tests (`tests/test_readme.py` asserts the README never claims more than the
 suite holds). The demo is deterministic (`random.Random(20261210)`); a test regenerates it and
 compares every file byte for byte with `examples/` and `docs/example-report.html`. The generator
 simulates 12 months of sessions across 6 clinics and about 2,400 patients with a latent

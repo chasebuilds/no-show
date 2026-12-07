@@ -53,13 +53,14 @@ def cal_lines(m: ModelResult) -> list[list[str]]:
 
 
 CLINIC_HEADERS = ["Sessions", "Booked", "Slots", "Extra", "Idle now", "Idle plan",
-                  "Overflow now", "Overflow plan", "Sessions overbooked"]
+                  "Overflow now", "Overflow plan", "Sessions with extra",
+                  "Sessions past capacity"]
 
 
 def clinic_plan_line(c: ob.ClinicPlan) -> list[str]:
     return [c.clinic, f"{c.sessions:,}", f"{c.booked:,}", f"{c.slots:,}", f"{c.extra:,}",
             num(c.idle0, 0), num(c.idle, 0), num(c.over0, 1), num(c.over, 1),
-            f"{c.sessions_overbooked:,}"]
+            f"{c.sessions_with_extra:,}", f"{c.sessions_overbooked:,}"]
 
 
 GROUP_HEADERS = ["Appts", "Observed", "Predicted", "Gap", "Flagged", "FPR", "FNR", "Review"]
@@ -72,7 +73,7 @@ def group_line(g: fr.GroupRow) -> list[str]:
             pct(g.fpr), pct(g.fnr), note]
 
 
-EXPOSURE_HEADERS = ["Appts", "In overbooked sessions", "Share", "Ratio to all"]
+EXPOSURE_HEADERS = ["Appts", "In sessions past capacity", "Share", "Ratio to all"]
 
 
 def exposure_line(e: fr.Exposure) -> list[str]:
@@ -111,8 +112,8 @@ def to_text(an: Analysis, limit: int | None = 12) -> str:
         ]
     if an.plan_total:
         p = an.plan_total
-        rows.append(("Overbooking plan", f"{p.extra:,} extra bookings in {p.sessions_overbooked:,}"
-                     f" of {p.sessions:,} sessions"))
+        rows.append(("Overbooking plan", f"{p.extra:,} extra bookings in {p.sessions_with_extra:,}"
+                     f" of {p.sessions:,} sessions ({p.sessions_overbooked:,} past capacity)"))
     rows.append(("Flags", f"{t['flags']} ({t['errors']} error, {t['warnings']} warning)"))
     w = max(len(k) for k, _ in rows)
     L += [f"  {k.ljust(w)}  {v}" for k, v in rows]
@@ -135,7 +136,7 @@ def to_text(an: Analysis, limit: int | None = 12) -> str:
         for dim, (label, _, _) in fr.GROUPS.items():
             L += ["", f"  {label}"]
             L += table([label, *GROUP_HEADERS], [group_line(g) for g in an.groups if g.dim == dim])
-        L += ["", "Share of each group's appointments in sessions the plan overbooks"]
+        L += ["", "Share of each group's appointments in sessions the plan books past capacity"]
         for dim, (label, _, _) in fr.GROUPS.items():
             L += table([label, *EXPOSURE_HEADERS],
                        [exposure_line(e) for e in an.exposure if e.dim == dim])
@@ -194,10 +195,12 @@ def overbook_sessions_csv(plans: list[ob.Plan]) -> str:
 
 def overbook_clinics_csv(an: Analysis) -> str:
     rows = [[c.clinic, c.sessions, c.booked, c.slots, c.extra, _f(c.idle0, 2), _f(c.idle, 2),
-             _f(c.over0, 2), _f(c.over, 2), c.sessions_overbooked, c.actual_idle, c.actual_over]
+             _f(c.over0, 2), _f(c.over, 2), c.sessions_with_extra, c.sessions_overbooked,
+             c.actual_idle, c.actual_over]
             for c in [*an.clinic_plans, *([an.plan_total] if an.plan_total else [])]]
     return _csv(["clinic", "sessions", "booked", "slots", "extra", "idle_now", "idle_plan",
-                 "overflow_now", "overflow_plan", "sessions_overbooked", "actual_idle",
+                 "overflow_now", "overflow_plan", "sessions_with_extra", "sessions_overbooked",
+                 "actual_idle",
                  "actual_overflow"], rows)
 
 
@@ -274,5 +277,6 @@ def _clinic_dict(c: ob.ClinicPlan) -> dict[str, object]:
     return {"clinic": c.clinic, "sessions": c.sessions, "booked": c.booked, "slots": c.slots,
             "extra_bookings": c.extra, "expected_idle_now": c.idle0, "expected_idle_plan": c.idle,
             "expected_overflow_now": c.over0, "expected_overflow_plan": c.over,
+            "sessions_with_extra": c.sessions_with_extra,
             "sessions_overbooked": c.sessions_overbooked, "actual_idle": c.actual_idle,
             "actual_overflow": c.actual_over}
